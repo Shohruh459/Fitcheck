@@ -21,5 +21,5 @@ npx expo start        # telefonda Expo Go bilan
 ## Hali bajarilmagan / tekshirilmagan
 - Rasmlar 24 ta mashqda bor; tizzada otjimaniya, pike, RDL, oldinga qadam, boldir, bird dog va hip thrust uchun hali yo'q (aniq mos rasm topilmadi).
 - Barcha tibbiy/ilmiy matnlar (kasalliklar, vitaminlar, dozalar) **trener va shifokor tekshiruvidan o'tmagan**.
-- Ovoz: hozir `expo-speech` (telefon TTS). Reja: Video_montaj dagi `edge-tts` (uz-UZ-Madina/SardorNeural) bilan oldindan mp3 yozish. Buning uchun `speech.platform.bing.com` ga tarmoq ruxsati kerak (hozir berilmagan).
+- Ovoz: Sardor (edge-tts), oldindan yozilgan mp3 (`app/assets/voice/`, matnlar `texts.json` da). Qayta yaratish: `tools/gen_voice.py` (tarmoqda `speech.platform.bing.com` ruxsati kerak). Foydalanuvchi hali hamma fayllarni eshitib chiqmagan.
 - APK yig'ish (EAS Build) hali sozlanmagan.

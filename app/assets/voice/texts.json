@@ -1,0 +1,130 @@
+{
+ "pushup_knee": {
+  "hash": "89076070d3d080ce40a53c97bdb5dd840bd7965b",
+  "text": "Tizzada turib otjimaniya. Asosiy mushak: koʻkrak. Qanday bajariladi. Birinchi: Tizzalaringizga tayanib, qoʻllarni yelkadan sal kengroq qoʻying. Ikkinchi: Tana boshdan tizzagacha toʻgʻri chiziq boʻlsin. Uchinchi: Koʻkragingiz polga yaqinlashguncha pasayib, nafas chiqarib koʻtaring. Keng uchraydigan xatolar. Belni egib yubormang. Tirsakni yon tomonga ochib yubormang."
+ },
+ "pushup": {
+  "hash": "22fbaa7d5e1aaea09f75e884ae531312e2b88718",
+  "text": "Otjimaniya. Asosiy mushak: koʻkrak. Qanday bajariladi. Birinchi: Qoʻllar yelkadan sal kengroq, oyoq uchlariga tayaning. Ikkinchi: Qorin va dumbani tortib, tanani tekis tuting. Uchinchi: Koʻkrak polga yaqinlashguncha pasayib, qaytib koʻtaring. Keng uchraydigan xatolar. Bel choʻkib ketmasin. Boshni pastga tashlamang."
+ },
+ "chest_press_machine": {
+  "hash": "0c8d994defa04f3df8facb474616501e5752313c",
+  "text": "Trenajyorda koʻkrak bosish. Asosiy mushak: koʻkrak. Qanday bajariladi. Birinchi: Oʻrindiq balandligini dastalar koʻkrak oʻrtasida boʻladigan qilib sozlang. Ikkinchi: Kurakni orqaga tortib, orqani suyanchiqqa yaslang. Uchinchi: Dastalarni oldinga itaring, sekin qaytaring. Keng uchraydigan xatolar. Yelkani koʻtarib yubormang. Tirsakni toʻliq qotirib yubormang."
+ },
+ "db_bench_press": {
+  "hash": "8bc45f50c6ce6539ee3779e4b119a347fcdcf39d",
+  "text": "Gantel bilan yotib bosish. Asosiy mushak: koʻkrak. Qanday bajariladi. Birinchi: Skameykada yoting, gantellarni koʻkrak yonida ushlang. Ikkinchi: Kurakni birlashtiring, oyoqlar polda. Uchinchi: Gantellarni yuqoriga itaring va sekin pastga qaytaring. Keng uchraydigan xatolar. Gantellarni juda pastga tushirmang. Belni koʻtarib yubormang."
+ },
+ "lat_pulldown": {
+  "hash": "eda3e3f376dfccd989397cf236069efa06c16172",
+  "text": "Yuqori blokni koʻkrakka tortish. Asosiy mushak: orqa. Qanday bajariladi. Birinchi: Tizzani yostiq ostiga mahkamlang, dastani yelkadan kengroq ushlang. Ikkinchi: Koʻkrakni biroz oldinga chiqarib, dastani koʻkrak tepasiga tortib tushiring. Uchinchi: Sekin yuqoriga qaytaring. Keng uchraydigan xatolar. Dastani bosh orqasiga tortmang. Gavdani orqaga tashlab silkitmang."
+ },
+ "seated_row": {
+  "hash": "2f9fec744a34bc7c17eb0b45ffa62a5184584850",
+  "text": "Pastki blokda oʻtirib tortish. Asosiy mushak: orqa. Qanday bajariladi. Birinchi: Oʻtiring, orqa tik, tizzalar sal bukilgan. Ikkinchi: Dastani qorin tomon tortib, kuraklarni birlashtiring. Uchinchi: Sekin qoʻlni uzating. Keng uchraydigan xatolar. Orqani oldinga-orqaga tebratmang."
+ },
+ "db_row": {
+  "hash": "ef8d9d219b6192c921030491102d7a0029027d13",
+  "text": "Gantelni bir qoʻlda tortish. Asosiy mushak: orqa. Qanday bajariladi. Birinchi: Bir qoʻl va tizzani skameykaga qoʻying, orqa tekis. Ikkinchi: Gantelni tirsak bilan belga tomon tortib, kurakni siqing. Uchinchi: Sekin pastga tushiring. Keng uchraydigan xatolar. Gavdani buramang."
+ },
+ "superman": {
+  "hash": "eaf211825cfdf6e055c448a0faf5c65f93fd3631",
+  "text": "Superman, qorin bilan yotib koʻtarilish. Asosiy mushak: orqa. Qanday bajariladi. Birinchi: Qorin bilan yoting, qoʻllar oldinga. Ikkinchi: Qoʻl va oyoqlarni birga biroz koʻtaring. Uchinchi: bir-ikki soniya ushlab, sekin tushiring. Keng uchraydigan xatolar. Boʻyinni orqaga bukmang, nigoh polda."
+ },
+ "db_shoulder_press": {
+  "hash": "c1c1a8c7d4d3e995749e62e5ad89fcc9c7af46c5",
+  "text": "Gantel bilan yelka bosish. Asosiy mushak: yelka. Qanday bajariladi. Birinchi: Oʻtiring, gantellar quloq balandligida. Ikkinchi: Gantellarni tepaga itaring. Uchinchi: Sekin boshlangʻich holatga qaytaring. Keng uchraydigan xatolar. Belni egmang. Ogʻir gantel olmang."
+ },
+ "lateral_raise": {
+  "hash": "40fd624b4fdc6c017f7e5f84545f8cc5d643c084",
+  "text": "Gantelni yonga koʻtarish. Asosiy mushak: yelka. Qanday bajariladi. Birinchi: Yengil gantellar bilan tik turing. Ikkinchi: Qoʻllarni yelka balandligigacha yonga koʻtaring. Uchinchi: Sekin tushiring. Keng uchraydigan xatolar. Silkitmang. Yelkadan baland koʻtarmang."
+ },
+ "face_pull": {
+  "hash": "0b949adde62df0fd715978c9734328d9c395bf92",
+  "text": "Blokda yuzga tortish, orqa yelka. Asosiy mushak: yelka. Qanday bajariladi. Birinchi: Blokni yuz balandligiga oʻrnating, arqonni ushlang. Ikkinchi: Arqonni yuzga tortib, tirsaklarni yonga oching. Uchinchi: Sekin qaytaring. Keng uchraydigan xatolar. Ogʻir yuk olmang."
+ },
+ "pike_pushup": {
+  "hash": "949235354e4aaf21c6012996aa3a976211b96d16",
+  "text": "Pike otjimaniya. Asosiy mushak: yelka. Qanday bajariladi. Birinchi: Dumbani tepaga koʻtarib, \"teskari V\" shaklini oling. Ikkinchi: Boshni qoʻllar orasiga tushiring. Uchinchi: Qaytib koʻtaring. Keng uchraydigan xatolar. Boshni polga urmang."
+ },
+ "db_curl": {
+  "hash": "1cfa81a12aae0f9cb48f6ce4952a51d80920516f",
+  "text": "Gantel bilan biceps bukish. Asosiy mushak: biceps. Qanday bajariladi. Birinchi: Tik turing, gantellar yon tomonda. Ikkinchi: Tirsakni qimirlatmay gantellarni yelkaga bukib koʻtaring. Uchinchi: Sekin tushiring. Keng uchraydigan xatolar. Gavdani tebratmang."
+ },
+ "hammer_curl": {
+  "hash": "919a82d7036f63569387e5b428ab7c9a4c94bb8f",
+  "text": "Bolgʻa bukish. Asosiy mushak: biceps. Qanday bajariladi. Birinchi: Gantellarni kaft bir-biriga qarab ushlang. Ikkinchi: Tirsakni qimirlatmay yuqoriga buking. Uchinchi: Sekin tushiring. Keng uchraydigan xatolar. Yelkani koʻtarmang."
+ },
+ "cable_pushdown": {
+  "hash": "8f576d465ca324fdc1b5713d898c7066d528660c",
+  "text": "Blokda triceps yozish. Asosiy mushak: triceps. Qanday bajariladi. Birinchi: Yuqori blok oldida turing, tirsak tanaga yopishgan. Ikkinchi: Dastani pastga toʻliq yozing. Uchinchi: Sekin yuqoriga qaytaring. Keng uchraydigan xatolar. Tirsakni oldinga-orqaga yurgizmang."
+ },
+ "bench_dip": {
+  "hash": "173862738547c7b9f41f3966f6d9f8f6fda71b80",
+  "text": "Skameykada tirsak bukish. Asosiy mushak: triceps. Qanday bajariladi. Birinchi: Qoʻllarni orqangizdagi skameykaga qoʻying, tizzalar bukilgan. Ikkinchi: Tirsaklarni orqaga bukib pasayting. Uchinchi: Yozilib qaytib koʻtaring. Keng uchraydigan xatolar. Juda chuqur tushmang, yelka ogʻrimasin."
+ },
+ "db_overhead_ext": {
+  "hash": "0ea134a6a4a9de4ae2ec9287d14d907bb588ba3d",
+  "text": "Gantelni bosh orqasidan yozish. Asosiy mushak: triceps. Qanday bajariladi. Birinchi: Bitta gantelni ikki qoʻl bilan bosh tepasida ushlang. Ikkinchi: Tirsakni bukib gantelni bosh orqasiga tushiring. Uchinchi: Yozib qaytaring. Keng uchraydigan xatolar. Tirsaklarni yon tomonga ochmang."
+ },
+ "bodyweight_squat": {
+  "hash": "63773f402ec521b2f0805f6f2f10e812c8ee0f50",
+  "text": "Choʻkkalash, oʻz vazni bilan. Asosiy mushak: son old. Qanday bajariladi. Birinchi: Oyoqlarni yelka kengligida qoʻying, uchlari biroz tashqariga. Ikkinchi: Dumbani orqaga tortib, stulga oʻtirayotgandek pasaying. Uchinchi: Tovondan itarib qayting. Keng uchraydigan xatolar. Tizza ichkariga tushmasin. Tovon polda tursin."
+ },
+ "goblet_squat": {
+  "hash": "555fb7dde25c664911466bb4995a61d30543106f",
+  "text": "Gantel bilan choʻkkalash. Asosiy mushak: son old. Qanday bajariladi. Birinchi: Gantelni koʻkrak oldida ikki qoʻlda ushlang. Ikkinchi: Orqani tik tutib pasaying. Uchinchi: Tovondan itarib qayting. Keng uchraydigan xatolar. Orqani egmang."
+ },
+ "leg_press": {
+  "hash": "a318c648df9475dfa3fc187c800c74d73fc5cfa5",
+  "text": "Oyoq press, trenajyor. Asosiy mushak: son old. Qanday bajariladi. Birinchi: Orqa va dumbani suyanchiqqa yaslang, oyoqlar yelka kengligida. Ikkinchi: Platformani sekin itaring, tizzani toʻliq qotirmang. Uchinchi: Nazorat bilan qaytaring. Keng uchraydigan xatolar. Dumbani oʻrindiqdan uzmang. Tizzani toʻliq qotirmang."
+ },
+ "leg_extension": {
+  "hash": "532c64ce4b00d9d58442f2bbbe141902dcdf667b",
+  "text": "Oyoq yozish, trenajyor. Asosiy mushak: son old. Qanday bajariladi. Birinchi: Oʻtiring, yostiq boldir pastida. Ikkinchi: Oyoqlarni sekin yozing. Uchinchi: Nazorat bilan qaytaring. Keng uchraydigan xatolar. Silkitib yubormang."
+ },
+ "lunge": {
+  "hash": "8a39b0fb4ac846ab908f86b394ba39d539dd1d22",
+  "text": "Oldinga qadam tashlab choʻkish. Asosiy mushak: son old. Qanday bajariladi. Birinchi: Katta qadam tashlang. Ikkinchi: Orqadagi tizza polga yaqinlashguncha pasaying. Uchinchi: Oldingi oyoq tovonidan itarib qayting. Keng uchraydigan xatolar. Oldingi tizza oyoq uchidan oʻtib ketmasin."
+ },
+ "lying_leg_curl": {
+  "hash": "e0f6e514e36a38966e368ec005bc327ef3bd25e2",
+  "text": "Oyoq bukish, trenajyor. Asosiy mushak: son orqa. Qanday bajariladi. Birinchi: Trenajyorga yoting, yostiq toʻpiq ustida. Ikkinchi: Oyoqlarni dumbaga tomon buking. Uchinchi: Sekin qaytaring. Keng uchraydigan xatolar. Dumbani koʻtarmang."
+ },
+ "rdl": {
+  "hash": "42bf5bf908aee992c4ef309c91d1ce4b992d5418",
+  "text": "Gantel bilan rumin tortishi. Asosiy mushak: son orqa. Qanday bajariladi. Birinchi: Gantellar son oldida, tizzalar sal bukilgan. Ikkinchi: Dumbani orqaga tortib, gantellarni oyoq boʻylab tushiring, orqa tekis. Uchinchi: Dumbani siqib turing. Keng uchraydigan xatolar. Orqani egmang."
+ },
+ "glute_bridge": {
+  "hash": "e57576ce40ecad123d37e7ff10707dd2da3202d9",
+  "text": "Dumba koʻtarish, koʻprik. Asosiy mushak: dumba. Qanday bajariladi. Birinchi: Orqa bilan yoting, tizzalar bukilgan, tovonlar polda. Ikkinchi: Dumbani tepaga koʻtaring, yuqorida siqib bir soniya ushlang. Uchinchi: Sekin tushiring. Keng uchraydigan xatolar. Belni haddan tashqari egmang."
+ },
+ "hip_thrust_machine": {
+  "hash": "f89fe05bf0b56d9bb57ab9d35dbfd8f7128b084e",
+  "text": "Dumba trenajyori. Asosiy mushak: dumba. Qanday bajariladi. Birinchi: Trenajyorga oʻtirib, kamar yostigʻini son ustiga qoʻying. Ikkinchi: Dumbani tepaga itaring. Uchinchi: Sekin qaytaring. Keng uchraydigan xatolar. Belni egmang."
+ },
+ "calf_raise": {
+  "hash": "cf1ef13f3661f54fd193a8f1fc6cf53ab5f21f61",
+  "text": "Boldirga turib koʻtarilish. Asosiy mushak: boldir. Qanday bajariladi. Birinchi: Tik turing, devordan ushlab turing. Ikkinchi: Oyoq uchiga koʻtariling. Uchinchi: Sekin tushing. Keng uchraydigan xatolar. Tezlik bilan emas, nazorat bilan."
+ },
+ "dead_bug": {
+  "hash": "c4ca2cf1307a2d73f7ae6b0e46c8aef87f594fd2",
+  "text": "Oʻlik qoʻngʻiz. Asosiy mushak: qorin va tana markazi. Qanday bajariladi. Birinchi: Orqa bilan yoting, qoʻl tepaga, tizzalar toʻqson daraja. Ikkinchi: Qarama-qarshi qoʻl va oyoqni sekin yozing. Uchinchi: Belni polga bosib turib almashtiring. Keng uchraydigan xatolar. Bel polda uzilmasin."
+ },
+ "bird_dog": {
+  "hash": "d4b185c5f57bab56fc975245478a15f00d49c176",
+  "text": "Qush-it. Asosiy mushak: qorin va tana markazi. Qanday bajariladi. Birinchi: Toʻrt oyoqlab turing. Ikkinchi: Qarama-qarshi qoʻl va oyoqni toʻgʻri chiziqda yozing. Uchinchi: bir-ikki soniya ushlab almashtiring. Keng uchraydigan xatolar. Belni egmang, tana tebranmasin."
+ },
+ "plank": {
+  "hash": "2531439fdd32b7b5226a71a31bb921eea65042cd",
+  "text": "Planka. Asosiy mushak: qorin va tana markazi. Qanday bajariladi. Birinchi: Tirsaklarga tayaning, tirsaklar yelka ostida. Ikkinchi: Tana boshdan tovongacha toʻgʻri chiziq. Uchinchi: Qorinni tortib, nafas olib turing. Keng uchraydigan xatolar. Bel choʻkmasin, dumba koʻtarilmasin."
+ },
+ "crunch": {
+  "hash": "a96266eda5f2e021f850dccdaaeebef3f3f59a07",
+  "text": "Qorin. Asosiy mushak: qorin va tana markazi. Qanday bajariladi. Birinchi: Orqa bilan yoting, tizzalar bukilgan. Ikkinchi: Yelkani biroz poldan uzing, qorinni siqing. Uchinchi: Sekin tushiring. Keng uchraydigan xatolar. Boʻyinni qoʻl bilan tortmang."
+ },
+ "dam_tugadi": {
+  "hash": "615927fc887f86128ae21dfe21256053862c8814",
+  "text": "Dam tugadi. Keyingi setni boshlang."
+ }
+}

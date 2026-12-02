@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Image, View } from 'react-native';
 import { EXERCISE_IMAGES } from '../data/images';
-import * as Speech from 'expo-speech';
+import { playVoice, stopVoice } from '../voice';
 import { MUSCLE_NAME_UZ, ADAPTATION_WEEKS, RECOVERY_HOURS } from '../engine/rules';
 import { Plan, PlanItem, Session } from '../engine/types';
 import { Btn, Card, H1, H2, P, Warn, colors } from '../ui';
@@ -77,20 +77,14 @@ export function ExerciseScreen({ item, onBack }: { item: PlanItem; onBack: () =>
   const [left, setLeft] = useState(0);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  useEffect(() => () => { Speech.stop(); if (timer.current) clearInterval(timer.current); }, []);
+  useEffect(() => () => { stopVoice(); if (timer.current) clearInterval(timer.current); }, []);
 
-  const speak = () => {
-    const text =
-      `${e.nameUz}. ` + e.stepsUz.join(' ') + ' Xatolar: ' + e.mistakesUz.join(' ') +
-      ` Setlar orasida ${Math.round(item.restSec / 60 * 10) / 10} daqiqa dam oling.`;
-    Speech.stop();
-    Speech.speak(text, { language: 'uz-UZ', rate: 0.9 });
-  };
+  const speak = () => playVoice(e.id);
   const startRest = () => {
     if (timer.current) clearInterval(timer.current);
     setLeft(item.restSec);
     timer.current = setInterval(() => setLeft((l) => {
-      if (l <= 1) { if (timer.current) clearInterval(timer.current); Speech.speak('Dam tugadi, keyingi setni boshlang.', { language: 'uz-UZ' }); return 0; }
+      if (l <= 1) { if (timer.current) clearInterval(timer.current); playVoice('dam_tugadi'); return 0; }
       return l - 1;
     }), 1000);
   };
