@@ -28,7 +28,8 @@ export const restSeconds = (e: Exercise) => (e.compound ? 120 : 75);
 /** Takror oralig'i maqsad va yoshga qarab. */
 export function repRange(e: Exercise, goal: Goal, profile: Pick<Profile, 'age'>) {
   let r: { min: number; max: number };
-  if (goal === 'build_muscle') r = e.compound ? { min: 8, max: 12 } : { min: 10, max: 15 };
+  if (goal === 'recovery') r = { min: 12, max: 15 };
+  else if (goal === 'build_muscle') r = e.compound ? { min: 8, max: 12 } : { min: 10, max: 15 };
   else if (goal === 'lose_fat') r = { min: 12, max: 15 };
   else r = e.compound ? { min: 10, max: 12 } : { min: 12, max: 15 };
   // 50+ yoshda yengilroq yuk, ko'proq takror
@@ -61,3 +62,44 @@ export const RECOMMENDED_DAYS = { min: 2, max: 5 };
 
 export const bmi = (p: Pick<Profile, 'heightCm' | 'weightKg'>) =>
   p.weightKg / Math.pow(p.heightCm / 100, 2);
+
+export type BodyType = 'underweight' | 'normal' | 'overweight' | 'obese';
+export function bodyType(p: Pick<Profile, 'heightCm' | 'weightKg'>): BodyType {
+  const b = bmi(p);
+  return b < 18.5 ? 'underweight' : b < 25 ? 'normal' : b < 30 ? 'overweight' : 'obese';
+}
+
+/** Tana turiga qarab maqsad tavsiyasi (foydalanuvchi baribir o'zi tanlaydi). */
+export const suggestGoal = (t: BodyType): Goal | undefined =>
+  t === 'underweight' ? 'build_muscle' : t === 'overweight' || t === 'obese' ? 'lose_fat' : undefined;
+
+export const BODY_NOTES_UZ: Record<BodyType, string[]> = {
+  underweight: [
+    "Vazningiz me'yoridan past. Massa uchun mashqdan tashqari kunlik ovqat kaloriyasi sarfdan biroz (taxminan 300–500 kkal) ko'p bo'lishi kerak. Mashq o'zi yetmaydi.",
+    "Kuch mashqlariga e'tibor bering, kardioni kam qiling (haftasiga 1–2 yengil yurish). Sababsiz ozg'inlik bo'lsa shifokorga ko'rining.",
+  ],
+  normal: [],
+  overweight: [
+    "Vazn me'yoridan biroz yuqori. Ozish uchun mashqdan tashqari ovqat kaloriyasi sarfdan biroz (taxminan 300–500 kkal) kam bo'lishi kerak. Haftasiga 0,5 kg atrofida ozish xavfsiz.",
+  ],
+  obese: [
+    "Vazn yuqori: sakrash va zarbali mashqlar berilmaydi, sekin boshlanadi. Shifokor bilan maslahatlashing. Hatto 5% vazn yo'qotish salomatlikka katta foyda beradi.",
+    "Haftasiga 0,5–1 kg dan tezroq ozishga urinmang.",
+  ],
+};
+
+export const cardioFor = (goal: Goal, t: BodyType): string => {
+  if (goal === 'recovery') return "Kardio: har kuni 10–20 daqiqa yengil yurish, shifokor ruxsati bilan. Asta-sekin oshiring.";
+  if (goal === 'lose_fat' || t === 'overweight' || t === 'obese')
+    return "Kardio: haftasiga 150 daqiqa tez yurish (masalan, 5 kun × 30 daqiqa). Sakramasdan, bo'g'imlarga yumshoq.";
+  if (goal === 'build_muscle' || t === 'underweight')
+    return "Kardio: haftasiga 1–2 marta 20 daqiqa yengil yurish, yurak uchun. Ko'p kardio massaga xalaqit beradi.";
+  return "Kardio: haftasiga 2–3 marta 20–30 daqiqa yurish yoki yengil yugurish.";
+};
+
+/** Bosqichma-bosqich o'sish: sizga moslab asta-sekin murakkablashadi. */
+export const PHASES = [
+  { titleUz: '1-bosqich: Moslashish (1–2 hafta)', textUz: "Kam set, yengil yuk. Maqsad: texnikani o'rganish va tananing ko'nikishi. Mushak og'rig'i normal, o'tkir og'riq normal emas." },
+  { titleUz: '2-bosqich: Asosiy (3–6 hafta)', textUz: "Setlar ko'payadi. Barcha setlarda yuqori takrorga yetsangiz, og'irlikni 2,5–5% oshiring." },
+  { titleUz: "3-bosqich: Rivojlanish (7–12 hafta)", textUz: "Yuk va qiyinlik sekin oshadi. 12-haftadan keyin ilova yangi, murakkabroq reja tavsiya qiladi. Har 8 haftada bir hafta yengil mashq qiling (deload)." },
+];

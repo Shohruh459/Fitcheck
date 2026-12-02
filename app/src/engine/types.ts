@@ -4,7 +4,7 @@ export type Muscle =
 
 export type Equipment = 'bodyweight' | 'machine' | 'cable' | 'dumbbell' | 'barbell';
 export type Place = 'gym' | 'home';
-export type Goal = 'lose_fat' | 'build_muscle' | 'general';
+export type Goal = 'lose_fat' | 'build_muscle' | 'general' | 'recovery';
 export type Sex = 'male' | 'female';
 
 export type ConditionId =
@@ -77,4 +77,10 @@ export interface Plan {
   notesUz: string[];
   safety: { requiresDoctor: boolean; messagesUz: string[] };
   skippedMuscles: { muscle: Muscle; reasonUz: string }[];
+  /** Tana vazni indeksiga qarab tavsiya turi */
+  bodyType: 'underweight' | 'normal' | 'overweight' | 'obese';
+  /** Tavsiya etilgan maqsad (foydalanuvchi tanlaganidan farq qilsa, ko'rsatiladi) */
+  suggestedGoal?: Goal;
+  cardioUz: string;
+  phases: { titleUz: string; textUz: string }[];
 }

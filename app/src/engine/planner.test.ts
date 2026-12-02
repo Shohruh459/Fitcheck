@@ -56,4 +56,27 @@ describe('mashq rejasi', () => {
     for (const m of ['chest', 'quads', 'glutes', 'core', 'calves', 'back', 'shoulders', 'triceps'] as const)
       expect(EXERCISES.some((e) => e.muscle === m && e.equipment === 'bodyweight')).toBe(true);
   });
+
+  it("oriq odamga massa, semizga ozish tavsiya qilinadi, me'yordagiga hech narsa", () => {
+    expect(buildPlan({ ...base, weightKg: 50, goal: 'general' }).suggestedGoal).toBe('build_muscle');
+    expect(buildPlan({ ...base, weightKg: 100, goal: 'general' }).suggestedGoal).toBe('lose_fat');
+    expect(buildPlan({ ...base, goal: 'general' }).suggestedGoal).toBeUndefined();
+    expect(buildPlan({ ...base, weightKg: 50, goal: 'build_muscle' }).suggestedGoal).toBeUndefined();
+  });
+
+  it("tiklanish maqsadi: shifokor ruxsati, yengil mashqlar, 2 set, 3 kundan ko'p emas", () => {
+    const plan = buildPlan({ ...base, goal: 'recovery', daysPerWeek: 5 });
+    expect(plan.safety.requiresDoctor).toBe(true);
+    expect(plan.sessions.length).toBeLessThanOrEqual(3);
+    for (const i of plan.sessions.flatMap((s) => s.items)) {
+      expect(i.exercise.difficulty).toBe(1);
+      expect(i.setsNormal).toBe(2);
+    }
+  });
+
+  it("bosqichlar va kardio har doim bor", () => {
+    const plan = buildPlan(base);
+    expect(plan.phases).toHaveLength(3);
+    expect(plan.cardioUz.length).toBeGreaterThan(10);
+  });
 });

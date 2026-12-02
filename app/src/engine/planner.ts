@@ -1,8 +1,8 @@
 import { conditionById } from '../data/conditions';
 import { EXERCISES } from '../data/exercises';
 import {
-  ADAPTATION_WEEKS, GENERAL_NOTES_UZ, LOAD_GUIDE_UZ, RECOMMENDED_DAYS,
-  RECOVERY_HOURS, bmi, holdRange, repRange, restSeconds, sets,
+  ADAPTATION_WEEKS, BODY_NOTES_UZ, GENERAL_NOTES_UZ, LOAD_GUIDE_UZ, PHASES, RECOMMENDED_DAYS,
+  RECOVERY_HOURS, bmi, bodyType, cardioFor, holdRange, repRange, restSeconds, sets, suggestGoal,
 } from './rules';
 import { Exercise, Muscle, Place, Plan, PlanItem, Profile, Session } from './types';
 
@@ -65,10 +65,15 @@ export function buildPlan(profile: Profile): Plan {
 
   // ---- Xavfsizlik ----
   const activeConds = profile.conditions.map(conditionById);
-  const requiresDoctor = activeConds.some((c) => c.requiresDoctor);
+  const recovering = profile.goal === 'recovery';
+  const requiresDoctor = recovering || activeConds.some((c) => c.requiresDoctor);
+  const bt = bodyType(profile);
+  notes.push(...BODY_NOTES_UZ[bt]);
+  const suggested = suggestGoal(bt);
+  const suggestedGoal = suggested && suggested !== profile.goal && !recovering ? suggested : undefined;
   if (requiresDoctor) {
     messages.push(
-      "Sizda mashqdan oldin shifokor ruxsati kerak bo'lgan holat bor. Shifokor ruxsatisiz bu rejani boshlamang."
+      "Sog'liq holatingiz yoki tiklanish maqsadingiz sababli mashqdan oldin shifokor ruxsati kerak. Ruxsatsiz bu rejani boshlamang."
     );
   }
   activeConds.forEach((c) => messages.push(`${c.nameUz}: ${c.adviceUz}`));
@@ -92,7 +97,7 @@ export function buildPlan(profile: Profile): Plan {
   const usable = (e: Exercise) =>
     placeAllows(e, profile.place) && !e.avoid.some((c) => profile.conditions.includes(c));
   const cautionScore = (e: Exercise) => e.caution.filter((c) => profile.conditions.includes(c)).length;
-  const heavy = requiresDoctor || profile.age >= 50;
+  const heavy = requiresDoctor || profile.age >= 50 || bt === 'obese';
 
   const sessions: Session[] = SCHEDULES[days].map(({ weekday, day }, dayIndex) => {
     const items: PlanItem[] = [];
@@ -130,9 +135,9 @@ export function buildPlan(profile: Profile): Plan {
         items.push({
           exercise: e,
           setsAdaptation: s.adaptation,
-          setsNormal: s.normal,
+          setsNormal: recovering ? 2 : s.normal,
           ...(e.isHold ? { holdSeconds: holdRange() } : { reps: repRange(e, profile.goal, profile) }),
-          restSec: restSeconds(e),
+          restSec: restSeconds(e) + (recovering ? 30 : 0),
           warnings: e.caution
             .filter((c) => profile.conditions.includes(c))
             .map((c) => conditionById(c).cautionUz),
@@ -143,7 +148,10 @@ export function buildPlan(profile: Profile): Plan {
   });
 
   notes.push(`Birinchi ${ADAPTATION_WEEKS} hafta moslashish davri: har mashqda kamroq set qiling, texnikaga e'tibor bering.`);
-  return { sessions, notesUz: notes, safety: { requiresDoctor, messagesUz: messages }, skippedMuscles: skipped };
+  return {
+    sessions, notesUz: notes, safety: { requiresDoctor, messagesUz: messages }, skippedMuscles: skipped,
+    bodyType: bt, suggestedGoal, cardioUz: cardioFor(profile.goal, bt), phases: PHASES,
+  };
 }
 
 /**

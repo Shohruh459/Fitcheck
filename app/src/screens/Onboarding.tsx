@@ -40,10 +40,12 @@ export function Onboarding({ onDone }: { onDone: (p: Profile) => void }) {
 
       <Card>
         <H2>Maqsadingiz</H2>
+        <P>Bu ilova hamma uchun: ozish, massa olish, shakl yoki sog'ayish. Maqsadni o'zingiz tanlaysiz.</P>
         <View style={s.row}>
           <Chip label="Ozish" active={goal === 'lose_fat'} onPress={() => setGoal('lose_fat')} />
           <Chip label="Mushak o'stirish" active={goal === 'build_muscle'} onPress={() => setGoal('build_muscle')} />
           <Chip label="Umumiy shakl" active={goal === 'general'} onPress={() => setGoal('general')} />
+          <Chip label="Sog'ayish / tiklanish" active={goal === 'recovery'} onPress={() => setGoal('recovery')} />
         </View>
       </Card>
 

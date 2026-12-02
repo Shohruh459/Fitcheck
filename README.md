@@ -19,7 +19,7 @@ npx expo start        # telefonda Expo Go bilan
 ```
 
 ## Hali bajarilmagan / tekshirilmagan
-- Mashq **rasmlari** yo'q (ochiq baza `free-exercise-db` dan qo'shiladi, litsenziya tekshiriladi).
+- Rasmlar 24 ta mashqda bor; tizzada otjimaniya, pike, RDL, oldinga qadam, boldir, bird dog va hip thrust uchun hali yo'q (aniq mos rasm topilmadi).
 - Barcha tibbiy/ilmiy matnlar (kasalliklar, vitaminlar, dozalar) **trener va shifokor tekshiruvidan o'tmagan**.
-- Ovoz: `expo-speech` qurilmadagi TTS ovozidan foydalanadi; o'zbek tili hamma telefonda mavjud bo'lmasligi mumkin, haqiqiy qurilmada sinash kerak.
+- Ovoz: hozir `expo-speech` (telefon TTS). Reja: Video_montaj dagi `edge-tts` (uz-UZ-Madina/SardorNeural) bilan oldindan mp3 yozish. Buning uchun `speech.platform.bing.com` ga tarmoq ruxsati kerak (hozir berilmagan).
 - APK yig'ish (EAS Build) hali sozlanmagan.

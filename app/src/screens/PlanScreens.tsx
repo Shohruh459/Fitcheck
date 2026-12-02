@@ -1,10 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Text, View } from 'react-native';
+import { Image, View } from 'react-native';
+import { EXERCISE_IMAGES } from '../data/images';
 import * as Speech from 'expo-speech';
 import { MUSCLE_NAME_UZ, ADAPTATION_WEEKS, RECOVERY_HOURS } from '../engine/rules';
 import { Plan, PlanItem, Session } from '../engine/types';
 import { Btn, Card, H1, H2, P, Warn, colors } from '../ui';
 
+const GOAL_UZ = { lose_fat: 'Ozish', build_muscle: "Mushak o'stirish", general: 'Umumiy shakl', recovery: "Sog'ayish" } as const;
 export const WEEKDAYS = ['Dushanba', 'Seshanba', 'Chorshanba', 'Payshanba', 'Juma', 'Shanba', 'Yakshanba'];
 
 export function PlanScreen({ plan, onOpen, onSupps, onReset }: {
@@ -16,6 +18,11 @@ export function PlanScreen({ plan, onOpen, onSupps, onReset }: {
       {plan.safety.requiresDoctor && <Warn danger>⚠ {plan.safety.messagesUz[0]}</Warn>}
       {plan.safety.messagesUz.slice(plan.safety.requiresDoctor ? 1 : 0).map((m, i) => <Warn key={i}>{m}</Warn>)}
       {plan.skippedMuscles.map((m, i) => <Warn key={'sk' + i}>{MUSCLE_NAME_UZ[m.muscle]}: {m.reasonUz}</Warn>)}
+      {plan.suggestedGoal && (
+        <Warn>
+          Tana vazni indeksingizga ko'ra sizga «{GOAL_UZ[plan.suggestedGoal]}» maqsadi mos kelishi mumkin. Xohlasangiz ma'lumotlarni o'zgartirib ko'ring.
+        </Warn>
+      )}
       {plan.sessions.map((sn, i) => (
         <Card key={i}>
           <H2>{WEEKDAYS[sn.weekday]}: {sn.nameUz}</H2>
@@ -23,6 +30,14 @@ export function PlanScreen({ plan, onOpen, onSupps, onReset }: {
           <Btn title="Mashg'ulotni ochish" onPress={() => onOpen(sn)} />
         </Card>
       ))}
+      <Card>
+        <H2>Bosqichma-bosqich o'sish</H2>
+        {plan.phases.map((ph, i) => <P key={i} style={{ marginBottom: 6 }}>{ph.titleUz}: {ph.textUz}</P>)}
+      </Card>
+      <Card>
+        <H2>Kardio</H2>
+        <P>{plan.cardioUz}</P>
+      </Card>
       <Card>
         <H2>Maslahatlar</H2>
         {plan.notesUz.map((n, i) => <P key={i} style={{ marginBottom: 6 }}>• {n}</P>)}
@@ -83,6 +98,13 @@ export function ExerciseScreen({ item, onBack }: { item: PlanItem; onBack: () =>
   return (
     <View>
       <H1>{e.nameUz}</H1>
+      {EXERCISE_IMAGES[e.id] && (
+        <Card style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+          {EXERCISE_IMAGES[e.id].map((src, i) => (
+            <Image key={i} source={src} resizeMode="cover" style={{ width: '49%', aspectRatio: 1.4, borderRadius: 8 }} />
+          ))}
+        </Card>
+      )}
       <Card>
         <P>Asosiy mushak: {MUSCLE_NAME_UZ[e.muscle]}</P>
         {e.secondary.length > 0 && <P>Yordamchi: {e.secondary.map((m) => MUSCLE_NAME_UZ[m]).join(', ')}</P>}
