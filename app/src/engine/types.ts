@@ -1,86 +1,71 @@
-export type Muscle =
-  | 'chest' | 'back' | 'shoulders' | 'biceps' | 'triceps'
-  | 'quads' | 'hamstrings' | 'glutes' | 'calves' | 'core';
-
-export type Equipment = 'bodyweight' | 'machine' | 'cable' | 'dumbbell' | 'barbell';
+export type Muscle = 'chest' | 'back' | 'shoulders' | 'biceps' | 'triceps' | 'quads' | 'hamstrings' | 'glutes' | 'calves' | 'core';
+export type Slot = Muscle | 'mobility';
+export type Equipment = 'bodyweight' | 'machine' | 'cable' | 'dumbbell' | 'backpack';
 export type Place = 'gym' | 'home';
 export type Goal = 'lose_fat' | 'build_muscle' | 'general' | 'recovery';
 export type Sex = 'male' | 'female';
-
+export type Activity = 'sedentary' | 'moderate' | 'active';
+export type Experience = 'new' | 'returning';
 export type ConditionId =
-  | 'disc' | 'knee' | 'shoulder' | 'neck'
-  | 'hypertension' | 'heart' | 'pregnancy';
+  | 'disc' | 'knee' | 'shoulder' | 'neck' | 'hypertension' | 'heart' | 'diabetes' | 'kidney' | 'surgery' | 'pregnancy';
 
-export interface Condition {
-  id: ConditionId;
-  nameUz: string;
-  /** Mashqni boshlashdan oldin shifokor ruxsati shart */
-  requiresDoctor: boolean;
-  /** Foydalanuvchiga ko'rsatiladigan umumiy tavsiya */
-  adviceUz: string;
-  /** Qaysi mashqlar xavfli bo'lsa, izoh matni (caution holati uchun) */
-  cautionUz: string;
-}
+export interface Condition { id: ConditionId; name: string; requiresDoctor: boolean; advice: string; caution: string }
 
 export interface Exercise {
   id: string;
-  nameUz: string;
-  muscle: Muscle;
+  name: string;
+  muscle: Slot;
   secondary: Muscle[];
   equipment: Equipment;
   compound: boolean;
-  /** 1 = oson, 2 = o'rtacha. (Boshlovchilarga 3 yo'q.) */
-  difficulty: 1 | 2;
-  /** true bo'lsa takror emas, soniya bilan (masalan, plank) */
-  isHold?: boolean;
-  stepsUz: string[];
-  mistakesUz: string[];
-  /** Bu holatda mashqni umuman bermaymiz */
+  /** 1 = birinchi kundan mumkin, 2 = texnika o'rganilgandan keyin */
+  level: 1 | 2;
+  /** Takror o'rniga soniya */
+  hold?: boolean;
+  /** Takror har tomonga alohida */
+  perSide?: boolean;
+  /** Boshlang'ich yuk: tana vazniga nisbat (erkak, ayol), qadam va eng kam yuk, kg */
+  load?: { m: number; f: number; step: number; min: number; pair?: boolean };
+  steps: string[];
+  mistakes: string[];
   avoid: ConditionId[];
-  /** Bu holatda beramiz, lekin ogohlantirish bilan */
   caution: ConditionId[];
-  /** Rasm manbai (keyin to'ldiriladi) */
-  image?: string;
 }
 
 export interface Profile {
-  name: string;
-  sex: Sex;
-  age: number;
-  heightCm: number;
-  weightKg: number;
-  goal: Goal;
-  place: Place;
+  name: string; sex: Sex; age: number; heightCm: number; weightKg: number;
+  goal: Goal; place: Place;
+  /** Uyda gantel bormi */
+  homeDumbbells: boolean;
+  activity: Activity; experience: Experience;
   daysPerWeek: number;
   conditions: ConditionId[];
+  doctorCleared: boolean;
+  createdAt: string;
+  /** Foydalanuvchi qo'lda almashtirgan mashqlar: eski id → yangi id */
+  swaps: Record<string, string>;
 }
+
+export interface SetLog { reps: number; weight: number }
+/** 1 = oson, 2 = me'yorida, 3 = juda qiyin */
+export type Effort = 1 | 2 | 3;
+export interface ExerciseLog { exId: string; sets: SetLog[]; effort: Effort; pain: boolean }
+export interface WorkoutLog { /** Yarmidan kami bajarilgan: navbatdagi mashg'ulotga o'tkazmaydi */ partial?: boolean; id: string; date: string; sessionIndex: number; name: string; minutes: number; items: ExerciseLog[] }
+export interface WeightLog { date: string; kg: number }
+
+export interface Readiness { sleep: 1 | 2 | 3; energy: 1 | 2 | 3; soreness: 1 | 2 | 3; sick: boolean }
 
 export interface PlanItem {
   exercise: Exercise;
-  setsAdaptation: number;
-  setsNormal: number;
-  reps?: { min: number; max: number };
-  holdSeconds?: { min: number; max: number };
+  sets: number;
+  range: { min: number; max: number };
   restSec: number;
   warnings: string[];
 }
-
-export interface Session {
-  /** 0 = Dushanba ... 6 = Yakshanba */
-  weekday: number;
-  nameUz: string;
-  items: PlanItem[];
-}
-
-export interface Plan {
-  sessions: Session[];
-  notesUz: string[];
-  safety: { requiresDoctor: boolean; messagesUz: string[] };
-  skippedMuscles: { muscle: Muscle; reasonUz: string }[];
-  /** Tana vazni indeksiga qarab tavsiya turi */
-  bodyType: 'underweight' | 'normal' | 'overweight' | 'obese';
-  /** Tavsiya etilgan maqsad (foydalanuvchi tanlaganidan farq qilsa, ko'rsatiladi) */
-  suggestedGoal?: Goal;
-  cardioUz: string;
-  phases: { titleUz: string; textUz: string }[];
+export interface Session { index: number; weekday: number; name: string; items: PlanItem[]; warmup: Exercise[]; minutes: number }
+export interface Program {
+  sessions: Session[]; week: number; phase: 1 | 2 | 3; deload: boolean;
+  safety: { requiresDoctor: boolean; messages: string[] };
+  notes: string[];
+  skipped: { muscle: Muscle; reason: string }[];
 }

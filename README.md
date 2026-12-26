@@ -1,25 +1,32 @@
 # FitCheck
 
-Zalga yangi boradigan, boshlang'ich tushunchasi yo'q odamlar uchun Android ilova (o'zbek tilida).
-Foydalanuvchi ro'yxatdan o'tishda yosh, jins, maqsad, joy (zal/uy) va sog'liq holatini kiritadi;
-ilova unga haftalik reja, har mashq uchun set/takror/dam vaqti, mushaklar tiklanish vaqti,
-ovozli tushuntirish va vitaminlar sahifasini beradi.
+Zalga endi boradigan yoki uyda mashq qiladigan odam uchun cho'ntakdagi trener. Android, o'zbek tilida, internetsiz ishlaydi.
+
+- **Reja**: jins, yosh, bo'y, vazn, maqsad, joy, jihoz, faollik va sog'liq holatiga qarab haftalik reja.
+- **Trener qarori**: boshlang'ich yuk, keyin har mashg'ulot natijasiga qarab yuk va takror oshadi yoki kamayadi.
+- **Tiklanish**: har mushak qachon tayyor bo'lishi hisoblanadi, 3D tanada ko'rinadi, bugun mashqmi yoki dammi, ilova aytadi.
+- **Mashq rejimi**: 3D manken, erkak ovozida tushuntirish, sanash, dam taymeri, almashtirish, og'riq belgisi.
+- **Ovqat**: kaloriya va oqsil hisobi, bir kunlik namuna, qo'shimchalar bo'yicha holatga mos maslahat.
+
+> Tibbiy matnlar, taqiqlar va dozalar **hali mutaxassis tekshiruvidan o'tmagan**: [docs/MUTAXASSIS-UCHUN.md](docs/MUTAXASSIS-UCHUN.md).
 
 ## Tuzilma (`app/`)
-- `src/engine/rules.ts`: **barcha ilmiy qoidalar** (dam soatlari, takror, set). Trener tasdig'idan keyin faqat shu fayl o'zgaradi.
-- `src/engine/planner.ts`: reja tuzuvchi + mushaklar dam qoidasini tekshiruvchi `checkRecovery`.
-- `src/data/`: mashqlar, kasalliklar (xavfsizlik), vitaminlar. Hammasi o'zbekcha.
-- `src/screens/`: Onboarding, reja, mashq, vitaminlar.
+| Papka | Nima bor |
+|---|---|
+| `src/engine/` | Hisob-kitob: `rules` (barcha raqamlar), `program`, `coach`, `recovery`, `nutrition`, `meals`, `supplements` va testlar |
+| `src/data/` | 48 mashq, 10 sog'liq holati, mahsulotlar, trener gaplari |
+| `src/app/` | Ekranlar (Expo Router) |
+| `src/viewer/`, `viewer/` | 3D ko'rsatkich: three.js, MakeHuman modeli, 48 ta harakat |
+| `assets/voice/` | Tayyor ovoz fayllari, `qc.json` da avtomatik tekshiruv natijasi |
 
 ## Ishga tushirish
 ```
 cd app && npm install
-npx vitest run        # reja mantig'i testlari
-npx expo start        # telefonda Expo Go bilan
+npm test && npm run typecheck
+npx expo start
 ```
 
-## Hali bajarilmagan / tekshirilmagan
-- Rasmlar 24 ta mashqda bor; tizzada otjimaniya, pike, RDL, oldinga qadam, boldir, bird dog va hip thrust uchun hali yo'q (aniq mos rasm topilmadi).
-- Barcha tibbiy/ilmiy matnlar (kasalliklar, vitaminlar, dozalar) **trener va shifokor tekshiruvidan o'tmagan**.
-- Ovoz: Sardor (edge-tts), oldindan yozilgan mp3 (`app/assets/voice/`, matnlar `texts.json` da). Qayta yaratish: `tools/gen_voice.py` (tarmoqda `speech.platform.bing.com` ruxsati kerak). Foydalanuvchi hali hamma fayllarni eshitib chiqmagan.
-- APK yig'ish (EAS Build) hali sozlanmagan.
+## O'zgartirish kiritilganda
+- Mashq yoki trener gapi matni: `tools/gen_voice.py` bilan ovoz qayta yoziladi (faqat o'zgargani), keyin `node tools/voice_index.mjs`. Test eskirgan ovozni topadi.
+- 3D harakat: `viewer/src/moves.js`, keyin `npm run viewer`.
+- Qoida yoki sog'liq ma'lumoti: `npx tsx ../tools/export_review.ts > ../docs/MUTAXASSIS-UCHUN.md`.
