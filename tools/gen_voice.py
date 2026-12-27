@@ -12,7 +12,7 @@ from transformers import AutoModelForCTC, AutoProcessor
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent; OUT = ROOT / "app/assets/voice"; OUT.mkdir(parents=True, exist_ok=True)
 part, total = map(int, (sys.argv[2] if len(sys.argv) > 2 else "0/1").split("/"))
-texts = json.load(open(sys.argv[1], encoding="utf-8")); man = OUT / f"qc{part}.json"; qc = json.load(open(man)) if man.exists() else {}
+texts = json.load(open(sys.argv[1], encoding="utf-8")); man = OUT / ("qc.json" if total == 1 else f"qc{part}.json"); qc = json.load(open(man)) if man.exists() else {}
 tts = Gapiring(); ASR = "sarahai/uzbek-stt-3"; proc = AutoProcessor.from_pretrained(ASR); asr = AutoModelForCTC.from_pretrained(ASR).eval()
 plain = lambda s: re.sub(r"\s+", " ", re.sub(r"[^a-z ]", "", s.replace("[UNK]", "").lower().replace("-", " "))).strip()
 

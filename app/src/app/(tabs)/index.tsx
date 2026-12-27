@@ -18,17 +18,17 @@ export default function Today() {
   const t = todayAdvice(profile, g.sessions, logs), lock = blocked(profile), worked = MUSCLES.filter((m) => st[m].pct < 100).sort((a, b) => st[a].pct - st[b].pct);
   const muscles: MuscleColors = {}; worked.forEach((m) => (muscles[m] = [heat(st[m].pct), 1]));
   if (!worked.length) t.session.items.forEach((x) => (muscles[x.exercise.muscle] = ['#3FA98C', 0.85]));
-  const title = { train: "Bugun mashq kuni", early: "Bugun dam kuni", rest: "Bugun tiklanish", done: "Bugungi ish tayyor" }[t.kind];
+  const title = lock ? 'Avval shifokor' : { train: "Bugun mashq kuni", early: "Bugun dam kuni", rest: "Bugun tiklanish", done: "Bugungi ish tayyor" }[t.kind];
   return <ScrollView style={{ flex: 1, backgroundColor: C.bg }} contentContainerStyle={{ paddingBottom: 28 }}>
     <View style={{ backgroundColor: C.stage, paddingTop: i.top + 14, borderBottomLeftRadius: 28, borderBottomRightRadius: 28, overflow: 'hidden' }}>
-      <View style={{ paddingHorizontal: 20 }}><T color={C.stageSub} w="m">{profile.name ? `Assalomu alaykum, ${profile.name}` : 'Assalomu alaykum'}</T><T size="xxl" w="x" color="#fff">{title}</T><T color={C.stageSub} style={{ maxWidth: 340 }}>{t.reason}</T></View>
+      <View style={{ paddingHorizontal: 20 }}><T color={C.stageSub} w="m">{profile.name ? `Assalomu alaykum, ${profile.name}` : 'Assalomu alaykum'}</T><T size="xxl" w="x" color="#fff">{title}</T><T color={C.stageSub} style={{ maxWidth: 340 }}>{lock ? "Rejangiz tayyor. Uni «Reja» bo'limida ko'rib, shifokorga ko'rsating." : t.reason}</T></View>
       <Viewer label="Mushaklaringiz holati ko'rsatilgan odam modeli" scene={{ cmd: 'body', muscles }} visible={focused} style={{ height: 330 }} />
       <View style={{ flexDirection: 'row', gap: 16, paddingHorizontal: 20, paddingBottom: 18, flexWrap: 'wrap' }}>
         {worked.length ? [[C.red, 'Charchagan'], ['#E0912F', 'Tiklanmoqda'], ['#3FA98C', 'Tayyor']].map(([c, l]) => <Dot key={l} c={c} l={l} />) : <Dot c="#3FA98C" l="Bugun ishlaydigan mushaklar" />}
       </View>
     </View>
     <View style={{ padding: 18, gap: 14 }}>
-      {lock ? <Card><T w="b" size="lg">Avval shifokor ruxsati</T><T color={C.sub}>Belgilagan holatingiz sababli mashqni shifokor ruxsatisiz boshlab bo'lmaydi. Reja va mashqlarni shifokorga ko'rsatishingiz mumkin.</T><Btn title="Shifokor ruxsat berdi" onPress={() => router.push('/profile')} /></Card>
+      {lock ? <Card><T w="b" size="lg">Shifokor ruxsati kerak</T><T color={C.sub}>Belgilagan holatingiz sababli mashg'ulotni shifokor ruxsatisiz boshlab bo'lmaydi.</T><Btn title="Shifokor ruxsat berdi" onPress={() => router.push('/profile')} /></Card>
         : <Card>
           <View><T size="lg" w="b">{t.session.name}</T><T color={C.sub}>{`${t.session.items.length} ta mashq, taxminan ${t.session.minutes} daqiqa`}</T></View>
           {draft ? <Btn title="Mashg'ulotni davom ettirish" icon="play" onPress={() => router.push('/workout')} />

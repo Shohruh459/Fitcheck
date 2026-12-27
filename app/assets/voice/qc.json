@@ -1,0 +1,737 @@
+{
+ "arm_circles": {
+  "hash": "04a1c951cd32",
+  "text": "Qo'llarni aylantirish. Qo'llarni yonga yozing. Kichik doiradan boshlab, asta kattalashtiring. Yarmida yo'nalishni almashtiring. E'tibor bering. Yelkani quloqqa ko'tarmang.",
+  "heard": "qo[UNK]llarni aylantirish qo[UNK]llarni yonga yozing kichik doiradan boshlab asta kattalashtiring yarmida yo[UNK]nalishni almashtiring e[UNK]tibor bering yelkani quloqqa ko[UNK]tarmang",
+  "match": 1.0,
+  "missing": [],
+  "seed": 1,
+  "sec": 12.5
+ },
+ "backpack_curl": {
+  "hash": "4f417bd4fca7",
+  "text": "Ryukzak bilan biceps. Ryukzakning tepa tutqichidan ikki qo'llab ushlang. Tirsakni tanaga yaqin tutib, ryukzakni ko'krakka ko'taring. Sekin tushiring. E'tibor bering. Belni orqaga egmang. Silkitib ko'tarmang.",
+  "heard": "rugzak bilan baysaps ryugzakning tepa tutqichidan ikki qo[UNK]llab ishlang tirsakni tanaga yaqin tutib ryugzakni ko[UNK]krakka ko[UNK]taring sekin tushiringe[UNK]tibor bering belni orqaga egamang silkitib ko[UNK]tarmang",
+  "match": 0.954,
+  "missing": [
+   "biceps"
+  ],
+  "seed": 1,
+  "sec": 15.0
+ },
+ "backpack_row": {
+  "hash": "5e4af53cd0d3",
+  "text": "Ryukzakni belga tortish. Ryukzakka kitob yoki suv solib og'irlashtiring. Orqani tekis tutib oldinga engashing, tizzalar yumshoq bo'lsin. Ryukzakni qoringa torting, sekin tushiring. E'tibor bering. Belni bukmang. Silkitib tortmang.",
+  "heard": "yukzakni belga tortish rigzakka kitob yoki suv solib og[UNK]irlashtiring orqani tekis tutib oldinga engashing tizalar yumshoq bo[UNK]lsinruzakni qoringga torting sekin tushiring e[UNK]tibor berig belni bukmang silkitib tortmang",
+  "match": 0.972,
+  "missing": [
+   "ryukzakka"
+  ],
+  "seed": 1,
+  "sec": 15.8
+ },
+ "bench_dip": {
+  "hash": "4492532890b6",
+  "text": "Skameykada tirsak bukish. Kaftlarni orqangizdagi mustahkam skameykaga qo'ying. Tirsaklarni orqaga bukib, gavdani pastga tushiring. Tricepsni taranglab ko'tariling. E'tibor bering. Juda chuqur tushmang. Yelkani quloqqa ko'tarmang.",
+  "heard": "iskomekada tirsak bukish kaftlarni orqangizdagi mustahkam skomekiga qo[UNK]ying tilsaklarini orqaga bukib gavdani pastga tushiringtrasepsni taranglab ko[UNK]tariling e[UNK]tibor berig judda chuqur tushmang yelkani quloqqa ko[UNK]tarmang",
+  "match": 0.956,
+  "missing": [
+   "tricepsni"
+  ],
+  "seed": 5,
+  "sec": 15.8
+ },
+ "bird_dog": {
+  "hash": "8a4b6e9c3c50",
+  "text": "Qo'l va oyoqni cho'zish. Tizza va kaftlarga tayanib turing, orqa tekis bo'lsin. Bir qo'l va qarama-qarshi oyoqni to'g'ri cho'zing. Ikki soniya ushlab, tomonni almashtiring. E'tibor bering. Belni egmang. Tosni burmang.",
+  "heard": "qo[UNK]l va oyoqni cho[UNK]zish tizza va kaftlarga tayonib turig orqa tekis bo[UNK]lsin bir qo[UNK]l va qaramaqarshi oyoqni to[UNK]g[UNK]ri cho[UNK]zingikkisoniya ushlab tomonni almashtiring e[UNK]tibor bering belni egming tostni burmang",
+  "match": 0.977,
+  "missing": [],
+  "seed": 2,
+  "sec": 16.9
+ },
+ "bodyweight_squat": {
+  "hash": "c316ae4a0d0a",
+  "text": "Cho'kkalash. Oyoqlarni yelka kengligida qo'ying, uchlari biroz tashqariga qarasin. Dumbani orqaga tortib, stulga o'tirayotgandek tushing. Tovon bilan itarib turing. E'tibor bering. Tizza ichkariga ketmasin. Tovon yerdan uzilmasin.",
+  "heard": "cho[UNK]kalash oyoqlarni yelka kengligida qo[UNK]ying uchlari biroz tashqariga qarasin dumbani orqaga tortib stulga o[UNK]tayotgandek tushingdavom bilan etarib turing e[UNK]tibor bering tizza ichkariga ketmasin tavon yevdan uzilmasin",
+  "match": 0.963,
+  "missing": [],
+  "seed": 1,
+  "sec": 16.0
+ },
+ "cable_pushdown": {
+  "hash": "e8603389c781",
+  "text": "Blokni pastga bosish. Blok oldida turing, tirsaklar tanaga yopishsin. Dastani pastga oxirigacha bosing. Sekin ko'krak balandligiga qaytaring. E'tibor bering. Tirsakni oldinga-orqaga yurgizmang. Gavda og'irligi bilan bosmang.",
+  "heard": "blokni pastga bosish blok oldida turing pirsaklar tanaga yopishsin dastani pastga oxirigacha bosing sekin ko[UNK]krak balandligiga qaytaringe[UNK]tibor bering tilsakni oldingi orqaga yurgizmang gavda og[UNK]irligi bilan bosmang",
+  "match": 0.984,
+  "missing": [],
+  "seed": 2,
+  "sec": 15.2
+ },
+ "calf_raise": {
+  "hash": "77add08f5b05",
+  "text": "Oyoq uchiga ko'tarilish. Devorga yengil tayanib tik turing. Oyoq uchiga imkon qadar baland ko'tariling. Bir soniya ushlab, sekin tushing. E'tibor bering. Sakramang. To'piqni yonga qiyshaytirmang.",
+  "heard": "oyoq uchiga ko[UNK]tarilish devorga yengiltayanib tik turingoyoq uchiga imkon qadab baland ko[UNK]tariling bir sonya ushlab sekin tushinge[UNK]tibor bering sakramang to[UNK]piqni yonga tiyshaytirmang",
+  "match": 0.978,
+  "missing": [],
+  "seed": 3,
+  "sec": 13.5
+ },
+ "cat_cow": {
+  "hash": "e4a37a5e3746",
+  "text": "Umurtqani yumshatish. Tizza va kaftlarga tayaning. Nafas chiqarib orqani yuqoriga yumaloqlang. Nafas olib belni asta pastga tushiring. E'tibor bering. Og'riqli joygacha bormang.",
+  "heard": "umurtqani yumshatish tizza va kaftlarga tayoning nafas chiqarib orqani yuqoriga yumonoqlang nafas olib beni asta pastga tushiring e[UNK]tibor beringogriqli joygacha borming",
+  "match": 0.97,
+  "missing": [],
+  "seed": 3,
+  "sec": 13.0
+ },
+ "chair_squat": {
+  "hash": "335b291f508a",
+  "text": "Stulga o'tirib turish. Mustahkam stul oldida turing, oyoqlar yelka kengligida bo'lsin. Dumbani orqaga tortib, stulga sekin o'tiring. Tovon bilan yerni itarib turing. E'tibor bering. Stulga tashlab yubormang. Tizza ichkariga ketmasin.",
+  "heard": "istulga o[UNK]tirib turish mustahkam stul oldida turing oyoqlar yerka kengligida bo[UNK]lsin dumbani orqaga tortib stulga sekin o[UNK]tiringtalon bilan yerni itarib turing e[UNK]tibor bering stulga tashlab yubormang tizzi ichkariga ketmasin",
+  "match": 0.977,
+  "missing": [
+   "tovon"
+  ],
+  "seed": 3,
+  "sec": 15.5
+ },
+ "chest_press_machine": {
+  "hash": "cc40703e2839",
+  "text": "Trenajyorda ko'krak bosish. O'rindiqni dastalar ko'krak o'rtasiga to'g'ri keladigan qilib sozlang. Kuraklarni orqaga yig'ib, suyanchiqqa yaslaning. Nafas chiqarib dastalarni oldinga itaring, sekin qaytaring. E'tibor bering. Yelkani quloqqa ko'tarmang. Tirsakni oxirigacha qotirmang.",
+  "heard": "trinajurda ko[UNK]krak bosish o[UNK]rindiqni dastalar ko[UNK]krak o[UNK]rtasiga to[UNK]g[UNK]ri keladigan qilib sozlang kuraklarni ordaga yig[UNK]ib suyanchiqayaslaningnafas chiqarib dastalarni oldinga etaring sekin qaytaring e[UNK]tibor bering yelkani quloqqa ko[UNK]tarmang tirsakni oxirigacha qotirmang",
+  "match": 0.977,
+  "missing": [
+   "suyanchiqqa"
+  ],
+  "seed": 1,
+  "sec": 17.5
+ },
+ "crunch": {
+  "hash": "c23aa9a36257",
+  "text": "Qorin uchun bukilish. Chalqancha yoting, tizzalar bukilgan bo'lsin. Qorinni siqib, kuraklarni yerdan uzing. Sekin tushing. E'tibor bering. Boshni qo'l bilan tortmang. To'liq o'tirib yubormang.",
+  "heard": "qorin uchun bukilish chalqancha yoting tizalar bukilgan bo[UNK]lsin qorini siqib kuraklarni yerdan o[UNK]zing sekin tushing e[UNK]tibor beringboshni qo[UNK]l bilan tortmang to[UNK]liq o[UNK]tirib yubormang",
+  "match": 0.986,
+  "missing": [],
+  "seed": 1,
+  "sec": 13.2
+ },
+ "db_bench_press": {
+  "hash": "2b41aa86e2f0",
+  "text": "Gantelni yotib bosish. Skameykaga yoting, oyoq kaftlari yerda tursin. Gantellarni ko'krak yoniga tushiring, kuraklar yig'ilgan bo'lsin. Nafas chiqarib gantellarni tepaga bosing. E'tibor bering. Belni skameykadan baland ko'tarmang. Gantellarni bir-biriga urmang.",
+  "heard": "gan telni yotib bosish iskamekiga yoting oyoq kaftlari yerda tursn gantellarni ko[UNK]krak yoniga tushiring kuraklar yerilgan bo[UNK]lsinnafas chiqarib gantellarni tepaga bosing e[UNK]tibor bering belniskomekidan baland ko[UNK]tarmag gantenlarni birbiriga urmang",
+  "match": 0.957,
+  "missing": [
+   "skameykadan"
+  ],
+  "seed": 1,
+  "sec": 17.0
+ },
+ "db_curl": {
+  "hash": "35e81856e713",
+  "text": "Gantel bilan biceps. Tik turing, kaftlar oldinga qarasin. Tirsakni joyidan qo'zg'atmasdan gantellarni yelkaga ko'taring. Sekin tushiring. E'tibor bering. Gavdani tebratmang. Tirsakni oldinga chiqarmang.",
+  "heard": "gan tel bilan baysibs tik turing kaftlar oldinga qarasin tirsakni joyidan qo[UNK]zg[UNK]atmasdan gan tellarni yelkaga ko[UNK]taring sekin tushiringe[UNK]tibor bering gavdani tebratmang tirsakni oldinga chiqarmang",
+  "match": 0.974,
+  "missing": [
+   "biceps"
+  ],
+  "seed": 5,
+  "sec": 13.8
+ },
+ "db_overhead_ext": {
+  "hash": "84c6aa4ff50f",
+  "text": "Gantelni bosh orqasidan ko'tarish. Bitta gantelni ikki qo'llab bosh tepasida ushlang. Tirsakni bukib, gantelni bosh orqasiga tushiring. Tirsakni yozib yuqoriga ko'taring. E'tibor bering. Tirsaklarni yonga ochmang. Belni egmang.",
+  "heard": "gantilni bosh orqasidan ko[UNK]tarish bitta gan tilni ikki qo[UNK]llab bosh tepasda ushlan tirsakni bukib gan tilni bosh orqasiga tushiringtirsakni yozib yuqoriga ko[UNK]taring e[UNK]tibor bering tirsaklarni yonga ochmang belli egamang",
+  "match": 0.967,
+  "missing": [],
+  "seed": 1,
+  "sec": 14.7
+ },
+ "db_row": {
+  "hash": "1ec0c82dfda7",
+  "text": "Gantelni bir qo'lda tortish. Bir qo'l va tizzani skameykaga qo'ying, orqa tekis bo'lsin. Gantelni tirsak bilan beliga tomon torting. Yuqorida bir soniya ushlab, sekin tushiring. E'tibor bering. Gavdani buramang. Yelka bilan emas, orqa bilan torting.",
+  "heard": "gan telni bir qo[UNK]lda tortish bir qo[UNK]l va tizani skomekaga qo[UNK]ying orqatekis bo[UNK]sin gan telni tirsak bilan beliga tomon tortingyuqorida bir soniya ushlab sekin tushiring e[UNK]tibor bering gavdani buraman yelka bilan emas orqa bilan torting",
+  "match": 0.978,
+  "missing": [],
+  "seed": 1,
+  "sec": 16.6
+ },
+ "db_shoulder_press": {
+  "hash": "80e0b635bb3b",
+  "text": "Gantelni o'tirib tepaga bosish. Suyanchiqqa yaslanib o'tiring, gantellar quloq yonida bo'lsin. Nafas chiqarib tepaga bosing. Sekin quloq balandligiga tushiring. E'tibor bering. Belni egmang. Nafasni ushlab turmang.",
+  "heard": "gantilni o[UNK]tirib tepaga bosish siyanchibda yaslanib o[UNK]tiring gantellar quloq yonida bo[UNK]lsinnafas chiqarib tepaga bosingsekin quloq balandligiga tushiring e[UNK]tibor berig delni egmang nafasni ushlab turmang",
+  "match": 0.968,
+  "missing": [],
+  "seed": 3,
+  "sec": 15.1
+ },
+ "dead_bug": {
+  "hash": "e6ecad08a7cc",
+  "text": "Yotib qo'l-oyoq almashtirish. Chalqancha yoting, qo'llar tepada, tizzalar to'g'ri burchakda bo'lsin. Bir qo'l va qarama-qarshi oyoqni sekin yozing. Belni yerga bosib, tomonni almashtiring. E'tibor bering. Bel yerdan uzilmasin. Shoshilmang.",
+  "heard": "yotib qo[UNK]loyoq almashtirish chalqancha yoting qo[UNK]llar tepada tizzalar to[UNK]g[UNK]ri burchakda bo[UNK]lsin bir qo[UNK]l va qarama qarshi oyoqni sekin yozingbelni yerga bosib tomondan almashtiring e[UNK]tibor berig belyerdan uzilmasin shoshilmang",
+  "match": 0.984,
+  "missing": [],
+  "seed": 1,
+  "sec": 16.8
+ },
+ "face_pull": {
+  "hash": "0daf6265ebc9",
+  "text": "Arqonni yuzga tortish. Blokni yuz balandligiga qo'yib, arqonni ikki qo'lda ushlang. Arqonni yuzga tortib, tirsaklarni yonga oching. Kuraklarni siqib, sekin qaytaring. E'tibor bering. Og'ir yuk olmang. Belni orqaga egmang.",
+  "heard": "arqonni yuzga tortish blokni yuz balandligiga qo[UNK]yib arqonni ikki qo[UNK]lda ushlang arqonn yuzga tortib tirsaklarni yonga ochingkuraklarni siqib sekin qaytaring e[UNK]tibor bering og[UNK]ir yukolmang belli orqaga egamang",
+  "match": 0.985,
+  "missing": [],
+  "seed": 1,
+  "sec": 15.1
+ },
+ "glute_bridge": {
+  "hash": "018e6dc8aa29",
+  "text": "Dumba ko'prigi. Chalqancha yoting, tizzalar bukilgan, tovonlar yerda tursin. Dumbani siqib yuqoriga ko'taring. Bir soniya ushlab, sekin tushiring. E'tibor bering. Bel bilan emas, dumba bilan ko'taring. Tizzalar yonga ochilmasin.",
+  "heard": "dumba ko[UNK]prigi chalqancha yotig tizzalar bukilgan tovonlar yerda tursim dumbani siqib yuqoriga ko[UNK]taring bir soniya ushlab sekin tushiringe[UNK]tibor bering bel bilan emas dumba bilan ko[UNK]taring tizalar yonga ochilmasin",
+  "match": 0.988,
+  "missing": [],
+  "seed": 2,
+  "sec": 17.3
+ },
+ "goblet_squat": {
+  "hash": "a1875af977f6",
+  "text": "Gantel bilan cho'kkalash. Gantelni ko'krak oldida ikki qo'llab ushlang. Orqani tik tutib, tizzalar orasiga tushing. Tovon bilan itarib turing. E'tibor bering. Orqani bukmang. Tovon yerdan uzilmasin.",
+  "heard": "gantil bilan cho[UNK]kalash gantelni ko[UNK]krak oldida ikki qo[UNK]llab ushlang orqani tik tutib tizalar orasiga tushing davom bilan tarib turinge[UNK]tibor bering orqani bukmang tovon yerdan uzilmasin",
+  "match": 0.967,
+  "missing": [],
+  "seed": 3,
+  "sec": 13.4
+ },
+ "hammer_curl": {
+  "hash": "cefb7172db7f",
+  "text": "Bolg'a usulida biceps. Gantellarni kaftlar bir-biriga qaragan holda ushlang. Tirsakni tanaga yaqin tutib yuqoriga buking. Sekin tushiring. E'tibor bering. Yelkani ko'tarmang. Tez tashlab yubormang.",
+  "heard": "bolg[UNK]i usulida biseps gantelarni kaftlar birbirga qaragan holda ushlang tirsakni taniga yaqin tutib yuqoriga bukin sekin tushiringe[UNK]tibor berig yelkani ko[UNK]tarmang tez tashab yubormang",
+  "match": 0.965,
+  "missing": [],
+  "seed": 2,
+  "sec": 13.4
+ },
+ "heel_bridge": {
+  "hash": "02ffbf52ab33",
+  "text": "Tovonda ko'prik. Chalqancha yoting, tovonlarni dumbadan uzoqroqqa qo'ying. Oyoq uchini ko'tarib, tovon bilan yerni bosing. Dumbani ko'tarib, bir soniya ushlab tushiring. E'tibor bering. Belni haddan tashqari egmang. Tizzalar yonga ochilmasin.",
+  "heard": "tovonda ko[UNK]prik chalqancha yoting tovonlarni dumbadan uzoqqoroqqa qo[UNK]ying oyoq uchini ko[UNK]tarib tovon bilan yerni b osingdumbani ko[UNK]tarib bir soniya ushlab tushiring e[UNK]tibor bering benli haddan tashqari emayg tizzalar yonga ochilmasin",
+  "match": 0.98,
+  "missing": [],
+  "seed": 1,
+  "sec": 16.4
+ },
+ "hip_hinge": {
+  "hash": "8070dac22559",
+  "text": "Tosdan engashish. Qo'llarni ko'krakka qo'yib tik turing. Orqani tekis tutib, dumbani orqaga torting. Dumbani siqib qayting. E'tibor bering. Orqani bukmang.",
+  "heard": "tostan ingashish qo[UNK]llarni ko[UNK]krakka qo[UNK]yib tik turing orqani tekistutib dumbani orqaga torting dumbani siqib qayting e[UNK]tibor beringalqani bukmang",
+  "match": 0.965,
+  "missing": [],
+  "seed": 1,
+  "sec": 11.1
+ },
+ "hip_thrust_machine": {
+  "hash": "9a428431691d",
+  "text": "Dumba trenajyori. Kurakni yostiqqa tirab, valikni son bukilgan joyga qo'ying. Tovon bilan itarib, dumbani ko'taring. Yuqorida dumbani siqib, sekin tushiring. E'tibor bering. Belni egib ko'tarmang. Iyakni ko'krakka yaqin tuting.",
+  "heard": "dumbatri najori  kurakni yostiqatirab vanlikni son bukilgan joyga qo[UNK]ying a tovom bilan etarib dumbani ko[UNK]taringyuqorida dumbani siqib sekin tushiring e[UNK]tibor berig belni egib ko[UNK]tarmng iyakni ko[UNK]krakka yaqin tuting",
+  "match": 0.96,
+  "missing": [
+   "yostiqqa"
+  ],
+  "seed": 3,
+  "sec": 18.1
+ },
+ "incline_db_press": {
+  "hash": "35d5f3bc0ba1",
+  "text": "Qiya skameykada gantel bosish. Suyanchiqni qiya qilib qo'ying va suyaning. Gantellarni ko'krakning yuqori qismi yonida ushlang. Tepaga bosing, sekin tushiring. E'tibor bering. Suyanchiqni juda tik qilmang. Bilakni orqaga qayirmang.",
+  "heard": "kieskomekada gantel bosish suyonchoqni qiya qilib qo[UNK]ying va suyanig gantellarni ko[UNK]krakning yuqori qismi yonida ushlantepaga bosing sekin tushirig e[UNK]tibor bering suyanchiqni juda tiki qilmang bilakni orqaga qayrmang",
+  "match": 0.956,
+  "missing": [],
+  "seed": 3,
+  "sec": 16.0
+ },
+ "lat_pulldown": {
+  "hash": "0b73aa617898",
+  "text": "Yuqori blokni ko'krakka tortish. Tizzani yostiq ostiga qo'yib, dastani yelkadan kengroq ushlang. Ko'krakni ko'tarib, dastani ko'krak tepasiga torting. Kuraklarni siqib, sekin yuqoriga qaytaring. E'tibor bering. Dastani bosh orqasiga tortmang. Gavdani orqaga silkitmang.",
+  "heard": "yuqori blogni ko[UNK]krakka tortish tizani yostiq ostiga qo[UNK]yib dastani yelkadan keengroq ushlang ko[UNK]krakni ko[UNK]tarib dastani ko[UNK]krak tepasiga tortingkuraklarni siqib sekin yuqoriga qaytaring e[UNK]tibor bering dastani bosh orqasiga tortmang gavdani orqaga silkikmang",
+  "match": 0.986,
+  "missing": [],
+  "seed": 1,
+  "sec": 17.6
+ },
+ "lateral_raise": {
+  "hash": "c431fcba71d2",
+  "text": "Gantelni yonga ko'tarish. Yengil gantellar bilan tik turing. Tirsakni biroz bukib, qo'llarni yelka balandligigacha yonga ko'taring. Sekin tushiring. E'tibor bering. Gavda bilan silkitmang. Yelkani quloqqa ko'tarmang.",
+  "heard": "gan telni yongi ko[UNK]tarish yengilgan tellar bilan tik turing tirsakni biroz bukib qo[UNK]llarni yerka balandligigacha yongi ko[UNK]taring sekin tushiringe[UNK]tibor bering gavda bilan silkitmang yerkani quloqqa ko[UNK]tarming",
+  "match": 0.966,
+  "missing": [],
+  "seed": 5,
+  "sec": 14.6
+ },
+ "leg_extension": {
+  "hash": "c0740b063a0e",
+  "text": "Oyoqni yozish trenajyori. Suyanchiqqa yaslaning, yostiq to'piqdan yuqorida tursin. Oyoqlarni oldinga sekin yozing. Yuqorida bir soniya ushlab, sekin tushiring. E'tibor bering. Silkitib ko'tarmang. Dumbani o'rindiqdan uzmang.",
+  "heard": "oyovini yozish tirinajori suyanchiqda yaslaning yostiq to[UNK]piqdan yuqorida tursin oyoqlarni oldinga sekin yozingyuqorida bir soniya ushlab sekin tushirig e[UNK]tibor bering silkitib ko[UNK]tarming dumbani o[UNK]rindiqdan o[UNK]zming",
+  "match": 0.96,
+  "missing": [
+   "uzmang"
+  ],
+  "seed": 3,
+  "sec": 16.5
+ },
+ "leg_press": {
+  "hash": "c721b5c966be",
+  "text": "Oyoq press trenajyori. Bel va dumbani suyanchiqqa to'liq yaslang. Platformani tovon bilan itaring. Tizzani qotirmasdan, sekin qaytaring. E'tibor bering. Dumba o'rindiqdan ko'tarilmasin. Tizzani oxirigacha qotirmang.",
+  "heard": "oyoq prestrinajori ben va dumbani suyan chiqqa to[UNK]liq yaslang platformani tovom bilan etaring tizani qotirmasdan sekin qaytarige[UNK]tibor bering dumbu o[UNK]rindiqdan ko[UNK]tarilmasin tizani oxirigacha qotirmang",
+  "match": 0.955,
+  "missing": [
+   "press",
+   "trenajyori"
+  ],
+  "seed": 5,
+  "sec": 15.4
+ },
+ "lunge": {
+  "hash": "b33fb3315bf0",
+  "text": "Joyida qadam tashlab cho'kish. Bir oyoqni katta qadam oldinga qo'ying. Orqadagi tizza yerga yaqinlashguncha tik tushing. Oldingi tovon bilan itarib ko'tariling. E'tibor bering. Gavdani oldinga tashlamang. Oldingi tizza ichkariga ketmasin.",
+  "heard": "joida qadam tashlab cho[UNK]kish bir oyoqni katta qadam oldinga qo[UNK]ying orqadagi tizi yerga yaqinlashguncha tik tushingoldingi tovon bilay etarib ko[UNK]tariling e[UNK]tibor bering gavdani oldinga tashlamig oldingi tiz ichkariga ketmasi",
+  "match": 0.966,
+  "missing": [],
+  "seed": 5,
+  "sec": 15.4
+ },
+ "lying_leg_curl": {
+  "hash": "2b6ff9a191b7",
+  "text": "Oyoqni bukish trenajyori. Qorin bilan yoting, yostiq to'piqdan yuqorida tursin. Oyoqlarni dumbaga tomon buking. Sekin yozing. E'tibor bering. Dumbani ko'tarmang. Silkitmang.",
+  "heard": "oyoqni bukishtirinajori qori bilan yoting yostiq to[UNK]piqdan yuqorida tursin oyoqlarni dumbaga tomon bo[UNK]king sekin yozing e[UNK]tibor bering dumbani ko[UNK]tarmang sirketmang",
+  "match": 0.963,
+  "missing": [
+   "trenajyori"
+  ],
+  "seed": 4,
+  "sec": 13.7
+ },
+ "march": {
+  "hash": "0559303c95e5",
+  "text": "Joyida yurish. Tik turib, tizzalarni navbat bilan ko'taring. Qo'llarni yurgandagidek harakatlantiring. Asta-sekin tezlashtiring. E'tibor bering. Oyoqni yerga urmang.",
+  "heard": "joyida yurish tik turib tizzalarni navbat bilan ko[UNK]taring qo[UNK]llarni yurgandigidek harakatlantiring asta sekin tezlashtirng e[UNK]tibor beringoyoqni yerga urmang",
+  "match": 0.987,
+  "missing": [],
+  "seed": 1,
+  "sec": 11.8
+ },
+ "n_1": {
+  "hash": "44337ab5877a",
+  "text": "Bir!",
+  "heard": "bir",
+  "match": 1.0,
+  "missing": [],
+  "seed": 4,
+  "sec": 1.2
+ },
+ "n_10": {
+  "hash": "068ea30e61e1",
+  "text": "O'n!",
+  "heard": "o[UNK]n",
+  "match": 1.0,
+  "missing": [],
+  "seed": 2,
+  "sec": 1.4
+ },
+ "n_11": {
+  "hash": "78bd44dc340b",
+  "text": "O'n bir!",
+  "heard": "o[UNK]mbir",
+  "match": 0.727,
+  "missing": [],
+  "seed": 2,
+  "sec": 1.8
+ },
+ "n_12": {
+  "hash": "7f3d70d1b897",
+  "text": "O'n ikki!",
+  "heard": "o[UNK]n ikki",
+  "match": 1.0,
+  "missing": [],
+  "seed": 2,
+  "sec": 1.4
+ },
+ "n_13": {
+  "hash": "e870feb14ee2",
+  "text": "O'n uch!",
+  "heard": "o[UNK]nduch",
+  "match": 0.833,
+  "missing": [],
+  "seed": 1,
+  "sec": 1.4
+ },
+ "n_14": {
+  "hash": "4bc03f2a38fb",
+  "text": "O'n to'rt!",
+  "heard": "o[UNK]n to[UNK]rt",
+  "match": 1.0,
+  "missing": [],
+  "seed": 5,
+  "sec": 1.4
+ },
+ "n_15": {
+  "hash": "785f55a00a49",
+  "text": "O'n besh!",
+  "heard": "o[UNK]m besh",
+  "match": 0.857,
+  "missing": [],
+  "seed": 2,
+  "sec": 1.5
+ },
+ "n_2": {
+  "hash": "a2d180c96d2d",
+  "text": "Ikki!",
+  "heard": "ikki",
+  "match": 1.0,
+  "missing": [],
+  "seed": 1,
+  "sec": 1.1
+ },
+ "n_3": {
+  "hash": "f4fa36e23879",
+  "text": "Uch!",
+  "heard": "uch",
+  "match": 1.0,
+  "missing": [],
+  "seed": 3,
+  "sec": 1.1
+ },
+ "n_4": {
+  "hash": "22f9f58b273e",
+  "text": "To'rt!",
+  "heard": "to[UNK]rt pum",
+  "match": 0.667,
+  "missing": [],
+  "seed": 4,
+  "sec": 1.8
+ },
+ "n_5": {
+  "hash": "c51b6f1374f2",
+  "text": "Besh!",
+  "heard": "besh",
+  "match": 1.0,
+  "missing": [],
+  "seed": 1,
+  "sec": 1.4
+ },
+ "n_6": {
+  "hash": "370a0176365a",
+  "text": "Olti!",
+  "heard": "ovti",
+  "match": 0.75,
+  "missing": [],
+  "seed": 2,
+  "sec": 1.4
+ },
+ "n_7": {
+  "hash": "4ddd77886b25",
+  "text": "Yetti!",
+  "heard": "yetdi",
+  "match": 0.8,
+  "missing": [],
+  "seed": 3,
+  "sec": 1.4
+ },
+ "n_8": {
+  "hash": "47d1cce3155d",
+  "text": "Sakkiz!",
+  "heard": "sakkiz",
+  "match": 1.0,
+  "missing": [],
+  "seed": 1,
+  "sec": 1.4
+ },
+ "n_9": {
+  "hash": "2a09092e3e2b",
+  "text": "To'qqiz!",
+  "heard": "toptiz",
+  "match": 0.667,
+  "missing": [
+   "toqqiz"
+  ],
+  "seed": 2,
+  "sec": 1.3
+ },
+ "p_breathe": {
+  "hash": "900e5a304a26",
+  "text": "Ko'tarayotganda nafas chiqaring, tushirayotganda nafas oling.",
+  "heard": "ko[UNK]tirayotganda nafas chiqaring tushirayotganda nafas oling",
+  "match": 0.983,
+  "missing": [],
+  "seed": 1,
+  "sec": 3.8
+ },
+ "p_finish": {
+  "hash": "d8aca1541ee5",
+  "text": "Barakalla! Bugungi mashg'ulot tugadi. Endi yaxshi ovqatlaning va dam oling.",
+  "heard": "bar akallar bugungi mashg[UNK]ulot tugadi endi yaxshi ovqatlaring va dam oling",
+  "match": 0.972,
+  "missing": [],
+  "seed": 3,
+  "sec": 5.3
+ },
+ "p_form": {
+  "hash": "05c62ba7af44",
+  "text": "Shoshilmang. Harakat toza bo'lsin.",
+  "heard": "ishoshilmang harakat toza bo[UNK]lsin",
+  "match": 0.984,
+  "missing": [],
+  "seed": 1,
+  "sec": 2.7
+ },
+ "p_hold_half": {
+  "hash": "2a46e8206c67",
+  "text": "Yarmi o'tdi. Nafas olishni unutmang.",
+  "heard": "yarmi o[UNK]tdi nafas olishni unutmang",
+  "match": 1.0,
+  "missing": [],
+  "seed": 1,
+  "sec": 3.0
+ },
+ "p_last_set": {
+  "hash": "3e73c40efe26",
+  "text": "Oxirgi set. Kuchli yakunlaymiz!",
+  "heard": "oxirgi set kuchli yakunlimiz",
+  "match": 0.947,
+  "missing": [],
+  "seed": 3,
+  "sec": 3.0
+ },
+ "p_main": {
+  "hash": "981da16ca720",
+  "text": "Isinish tugadi. Endi asosiy mashqlarga o'tamiz.",
+  "heard": "isinish tugadi endi asosiy mashqlarga o[UNK]tamiz",
+  "match": 1.0,
+  "missing": [],
+  "seed": 1,
+  "sec": 3.7
+ },
+ "p_next": {
+  "hash": "42689dc80fa2",
+  "text": "Keyingi mashqqa o'tamiz.",
+  "heard": "keyingi mashqa o[UNK]tamiz",
+  "match": 0.977,
+  "missing": [],
+  "seed": 1,
+  "sec": 2.0
+ },
+ "p_other_side": {
+  "hash": "3811974d2fc0",
+  "text": "Endi tomonni almashtiring.",
+  "heard": "endi tomonna almashtiring",
+  "match": 0.96,
+  "missing": [],
+  "seed": 1,
+  "sec": 1.9
+ },
+ "p_pain": {
+  "hash": "d0cf56e84b22",
+  "text": "Og'riq bo'lsa, davom etmang. Bu mashqni almashtiramiz.",
+  "heard": "og[UNK]riq bo[UNK]lsa davom etmang bu mashqni anmashtiramiz",
+  "match": 0.98,
+  "missing": [],
+  "seed": 1,
+  "sec": 4.1
+ },
+ "p_ready": {
+  "hash": "d0e4da18bbd2",
+  "text": "Tayyorlaning. Uch, ikki, bir, boshladik!",
+  "heard": "tayyorlaning uch ikki bir boshladik",
+  "match": 1.0,
+  "missing": [],
+  "seed": 1,
+  "sec": 5.4
+ },
+ "p_rest_10": {
+  "hash": "822d6f2d765e",
+  "text": "O'n soniya qoldi. Tayyorlaning.",
+  "heard": "o[UNK]n soniya qoldi tayyorlaning",
+  "match": 1.0,
+  "missing": [],
+  "seed": 1,
+  "sec": 2.7
+ },
+ "p_rest_end": {
+  "hash": "884c527e329b",
+  "text": "Dam tugadi. Keyingi setni boshlang.",
+  "heard": "dam tugadi keyingi setni boshlang",
+  "match": 1.0,
+  "missing": [],
+  "seed": 1,
+  "sec": 3.0
+ },
+ "p_set_done": {
+  "hash": "021527a440a3",
+  "text": "Barakalla! Endi dam oling.",
+  "heard": "barakalla endi da[UNK]m oling",
+  "match": 1.0,
+  "missing": [],
+  "seed": 2,
+  "sec": 2.6
+ },
+ "p_warmup": {
+  "hash": "ecf94006f7d9",
+  "text": "Avval tanani isitib olamiz. Shoshilmang.",
+  "heard": "avval tanani sitibolamiz shoshilmang",
+  "match": 0.973,
+  "missing": [],
+  "seed": 2,
+  "sec": 3.0
+ },
+ "p_welcome": {
+  "hash": "a6670cc12b0c",
+  "text": "Assalomu alaykum! Men sizning treneringizman. Bugun birga mashq qilamiz.",
+  "heard": "assalomalikum men sizni treniringizman bugun birga mashq qilamiz",
+  "match": 0.932,
+  "missing": [
+   "alaykum"
+  ],
+  "seed": 3,
+  "sec": 4.8
+ },
+ "pike_pushup": {
+  "hash": "c2fd74e7fa81",
+  "text": "Pike otjimaniya. Dumbani tepaga ko'tarib, tanani uchburchak shakliga keltiring. Boshni qo'llar orasiga sekin tushiring. Yelka bilan itarib qayting. E'tibor bering. Boshni yerga urmang. Tirsakni yonga keng ochmang.",
+  "heard": "piko dimaniya dumbani tepaga ko[UNK]tarib tanani uchburchak shakliga keltiring boshni qo[UNK]llar orasiga sekin tushirig yerka bilan itarib qaytinge[UNK]tibor bering boshni erga urmang tilsakni yonga keng ochmang",
+  "match": 0.967,
+  "missing": [],
+  "seed": 1,
+  "sec": 14.2
+ },
+ "plank": {
+  "hash": "f917cd9f9d68",
+  "text": "Planka. Tirsaklarni yelka ostiga qo'ying, oyoq uchiga tayaning. Boshdan tovongacha bir chiziqda turing. Qorin va dumbani taranglab, bir tekis nafas oling. E'tibor bering. Bel osilmasin. Nafasni ushlamang.",
+  "heard": "planka tirsaklarni yelki ostiga qo[UNK]ying oyoq uchiga tayining boshdan tovongacha bir chiziqda turingqorin va dumbani taranglab bir tekish nafas oling e[UNK]tibor bering belosilmasin nafasni ushlamang",
+  "match": 0.982,
+  "missing": [],
+  "seed": 1,
+  "sec": 15.4
+ },
+ "pushup": {
+  "hash": "fa87f27f6a3a",
+  "text": "Otjimaniya. Kaftlarni yelkadan biroz kengroq qo'ying, oyoq uchiga tayaning. Qorin va dumbani taranglab, tanani taxtadek tuting. Ko'krakni yerga yaqinlashtiring, nafas chiqarib ko'tariling. E'tibor bering. Bel osilib qolmasin. Boshni pastga tashlamang.",
+  "heard": "ojimaniya kaftlarni yerkadan biroz kengroq qo[UNK]ying oyoq uchiga tayanig qorin va dumbani taranglab tanani taxtadek tutingko[UNK]krakni yerga yaqinlashtirig nafas chiqarib ko[UNK]tarling e[UNK]tibor bering bel osilib qolmasin boshni pasga tashamang",
+  "match": 0.981,
+  "missing": [],
+  "seed": 1,
+  "sec": 17.6
+ },
+ "pushup_knee": {
+  "hash": "ee34c0ad6d29",
+  "text": "Tizzada otjimaniya. Tizzaga tayaning, kaftlarni yelkadan biroz kengroq qo'ying. Boshdan tizzagacha tana bir chiziqda bo'lsin. Ko'krakni yerga yaqinlashtiring, nafas chiqarib ko'tariling. E'tibor bering. Belni osiltirmang. Tirsakni yon tomonga keng ochmang.",
+  "heard": "tizzada ochimaniya tizzaga tayaning kaftarini yelkadan biroz kengroq qo[UNK]ying boshdan tizzagacha tanabir chiziqda bo[UNK]lsinko[UNK]krakni yerga yaqinlashtiring nafas chiqarib ko[UNK]tariling e[UNK]tibor bering bilni osiltirmang tirsakni yon tomonga keying ochmang",
+  "match": 0.975,
+  "missing": [],
+  "seed": 1,
+  "sec": 16.8
+ },
+ "rdl": {
+  "hash": "431911560bb6",
+  "text": "Gantel bilan rumin tortishi. Gantellarni son oldida ushlang, tizzalar yumshoq bo'lsin. Dumbani orqaga tortib, gantellarni oyoq bo'ylab tushiring. Orqani tekis tutib, dumbani siqib turing. E'tibor bering. Orqani bukmang. Gantellarni oyoqdan uzoqlashtirmang.",
+  "heard": "gantil bilan rumin tortishi gantellarni son oldida ushlang tizzalar yum shoq bo[UNK]lsin dumbani orqaga tortib gantellarni oyoq bo[UNK]ylab tushiringorqani tekisi tutib dumbani siqib turg e[UNK]tibor bering orqani bukmang gan tellarni oyoqdan uzoqlashtirmang",
+  "match": 0.984,
+  "missing": [],
+  "seed": 2,
+  "sec": 18.4
+ },
+ "seated_row": {
+  "hash": "3655205cf18f",
+  "text": "Pastki blokni o'tirib tortish. Orqani tik tutib o'tiring, tizzalar biroz bukilgan bo'lsin. Dastani qoringa tortib, kuraklarni birlashtiring. Qo'llarni sekin uzating. E'tibor bering. Gavdani oldinga va orqaga tebratmang. Orqani bukmang.",
+  "heard": "pastki blogni o[UNK]tirib tortish orqani tiktitib o[UNK]tiring tizzalar biroz bukilgan bo[UNK]lsin dastani qoringga tortib kuraklarni birlashtiringqo[UNK]llarni sekin uzatig e[UNK]tibor bering gavdani oldinga va orqaga tebratmang orqani bukmang",
+  "match": 0.982,
+  "missing": [],
+  "seed": 1,
+  "sec": 16.0
+ },
+ "side_plank": {
+  "hash": "3fa04ab14332",
+  "text": "Yon planka. Yoningiz bilan yotib, tirsakni yelka ostiga qo'ying. Tosni ko'tarib, tanani to'g'ri chiziqda tuting. Bir tekis nafas olib ushlab turing. E'tibor bering. Tos pastga tushmasin. Yelkaga cho'kmang.",
+  "heard": "yon planka yoningiz bilan yotib tilsakni yelka ostiga qo[UNK]ying tostni ko[UNK]tarib tanani to[UNK]g[UNK]ri chiziqda tuting bir tekis nafas olib ishlabtiringe[UNK]tibor bering tospastga tushmasin yelkaga cho[UNK]kmang",
+  "match": 0.974,
+  "missing": [
+   "ushlab"
+  ],
+  "seed": 3,
+  "sec": 13.6
+ },
+ "single_leg_bridge": {
+  "hash": "19b899531190",
+  "text": "Bir oyoqda dumba ko'prigi. Chalqancha yoting, bir oyoqni to'g'ri uzating. Yerdagi tovon bilan itarib, dumbani ko'taring. Tosni tekis tutib, sekin tushiring. E'tibor bering. Tos bir tomonga og'masin. Belni egmang.",
+  "heard": "bir oyoqda dumba ko[UNK]prigi chalqancha yotig bir oyoqni to[UNK]g[UNK]ri uzating yerdagi dovon bilan itarib dumbani ko[UNK]taringtosni tekistitib sekin tushiring e[UNK]tibor bering tos bir tomonga ogmasin belni egmang",
+  "match": 0.982,
+  "missing": [
+   "tutib"
+  ],
+  "seed": 5,
+  "sec": 15.7
+ },
+ "standing_kickback": {
+  "hash": "7a764589b7e5",
+  "text": "Tik turib oyoqni orqaga ko'tarish. Devorga tayanib tik turing. Bir oyoqni to'g'ri tutib, dumba bilan orqaga ko'taring. Bir soniya ushlab, sekin tushiring. E'tibor bering. Belni egmang. Oyoqni silkitmang.",
+  "heard": "tik turib oyoqni orqaga ko[UNK]tarish devorga tayanib tik turing bir oyoqni to[UNK]g[UNK]ri tutib dumba bilan orqiga ko[UNK]taringbir soniy ushlab sekin tushiring e[UNK]tibor berig belni egmang oyoqni silkitmang",
+  "match": 0.987,
+  "missing": [],
+  "seed": 1,
+  "sec": 13.5
+ },
+ "standing_leg_curl": {
+  "hash": "779d84160703",
+  "text": "Tik turib oyoqni bukish. Devorga yoki stulga tayanib tik turing. Bir tovonni dumbaga tomon sekin buking. Bir soniya ushlab, sekin tushiring. E'tibor bering. Tizzani oldinga chiqarmang. Belni egmang.",
+  "heard": "tikirib oyoqni bokish devorga yoki stuvga tayanib tik turing bir tovonni dumbaga tomon sekin buking bir soniya ushlab sekin tushiringe[UNK]tibor bering tizzani oldinga chiqarmang belni egming",
+  "match": 0.971,
+  "missing": [],
+  "seed": 1,
+  "sec": 15.3
+ },
+ "superman": {
+  "hash": "f33e2ce97172",
+  "text": "Superman. Qorin bilan yoting, qo'llarni oldinga uzating. Qo'l va oyoqlarni birga biroz ko'taring. Ikki soniya ushlab, sekin tushiring. E'tibor bering. Bo'yinni orqaga bukmang, yerga qarab turing. Juda baland ko'tarilishga urinmang.",
+  "heard": "superman qorim bilanayoting qo[UNK]llarni oldinga uzating qo[UNK]l va oyoqlarni birga biroz ko[UNK]taring ikki soniya ushlab sekin tushiring e[UNK]tibor beringbo[UNK]yinni orkaga bukmang yerga qarab turng juda baland ko[UNK]tarilishga urinmang",
+  "match": 0.981,
+  "missing": [],
+  "seed": 1,
+  "sec": 15.1
+ },
+ "wall_pushup": {
+  "hash": "a9d5b7629e0c",
+  "text": "Devorda otjimaniya. Devordan bir qadam uzoqda turib, kaftlarni ko'krak balandligida qo'ying. Tanani tekis tutib, ko'krakni devorga yaqinlashtiring. Nafas chiqarib devordan itaring. E'tibor bering. Dumbani orqaga chiqarmang. Boshni oldinga cho'zmang.",
+  "heard": "devorda ochimaniya devordan bir qadam uzoqta turib kaftlarni ko[UNK]krak balandligida qo[UNK]ying tanani tekistitib ko[UNK]krakni devorga yaqinlashtiringnafas chiqarib devordan etarin e[UNK]tibor bering dumbani orqaga chiqarmag boshni oldinga cho[UNK]zmang",
+  "match": 0.97,
+  "missing": [],
+  "seed": 1,
+  "sec": 17.0
+ },
+ "wall_sit": {
+  "hash": "038f38c18f72",
+  "text": "Devorga suyanib o'tirish. Orqani devorga yaslab, tizzalarni to'g'ri burchak qilib o'tiring. Tovonlar yerda, bel devorda tursin. Bir tekis nafas olib ushlab turing. E'tibor bering. Qo'l bilan tizzaga tayanmang. Nafasni ushlamang.",
+  "heard": "devorga suyanib o[UNK]tirish orqani devorga yaslab tizalarni to[UNK]g[UNK]ri burchak qilib o[UNK]tiring tavonlar yerda bel devorda tursinbir tekis nafasa olib ishlab turing e[UNK]tibor berig qo[UNK]l bilan tizzaga tayanmang nafasini ushlamang",
+  "match": 0.979,
+  "missing": [],
+  "seed": 1,
+  "sec": 14.8
+ },
+ "wall_slide": {
+  "hash": "df137b96f970",
+  "text": "Devorda qo'l sirpantirish. Orqani va qo'l orqasini devorga tekkizib turing. Qo'llarni devordan uzmasdan sekin yuqoriga sirpantiring. Kuraklarni pastga tortib qaytaring. E'tibor bering. Belni devordan uzoqlashtirmang. Og'riqsiz joygacha ko'taring.",
+  "heard": "devorda qo[UNK]l sirpantirish orqani va qo[UNK]l orqasini devorga tekkizib turing qo[UNK]llarni devordan uzmasdan sekin yuqoriga sirpantiringkuraklarni pastga tortib qaytaring e[UNK]tibor bering belni devordan uzoqlashtirmig og[UNK]riqsiz joygacha ko[UNK]taring",
+  "match": 0.991,
+  "missing": [],
+  "seed": 1,
+  "sec": 15.9
+ },
+ "wall_triceps": {
+  "hash": "6950a79abf81",
+  "text": "Devorda tor otjimaniya. Kaftlarni devorga yelkadan torroq qo'ying. Tirsaklarni tanaga yaqin tutib, devorga yaqinlashing. Tricepsni taranglab itaring. E'tibor bering. Tirsakni yonga ochmang. Dumbani orqaga chiqarmang.",
+  "heard": "devorda tor ajimaniya kaftlarni devorga yerkadan torroq qo[UNK]ying tissaklarni tanaga yaqin tutib devorga yaqinlashing tretsepsni taraglab etaringe[UNK]tibor bering tilsakni yonga ochmang dumbani orqaga chiqarmang",
+  "match": 0.956,
+  "missing": [
+   "itaring"
+  ],
+  "seed": 2,
+  "sec": 16.2
+ }
+}

@@ -15,6 +15,8 @@ import { BackBtn, Btn, C, Card, Chip, Meter, Note, Row, Screen, Stepper, T, Wrap
 import { Viewer } from '../viewer/Viewer';
 import { say, sayAlways, stopVoice } from '../voice';
 
+/** Manken bu mashqlarda tomonni har takrorda almashtiradi */
+const ALTERNATING = ['bird_dog', 'dead_bug', 'lunge', 'standing_leg_curl', 'single_leg_bridge', 'standing_kickback'];
 type Stage = 'check' | 'sick' | 'warmup' | 'set' | 'rest' | 'rate' | 'done';
 /** Vaqt soatga qarab hisoblanadi: ekran o'chib qolsa ham dam vaqti to'g'ri o'tadi. */
 function useCountdown(end: number | null, onSec: (left: number) => void) {
@@ -35,7 +37,7 @@ export default function Workout() {
   // Boshlangan mashg'ulot tarkibi qotirib qo'yiladi: reja o'zgarsa ham ro'yxat siljimaydi
   const [order, setOrder] = useState<string[]>(draft?.order ?? []), [sets, setSets] = useState<SetLog[]>([]), [end, setEnd] = useState<number | null>(null), [restTotal, setRestTotal] = useState(1);
   const [weight, setWeight] = useState(0), [reps, setReps] = useState(0), [swap, setSwap] = useState(false), [quit, setQuit] = useState(false), [counting, setCounting] = useState(false), [restart, setRestart] = useState(0);
-  const started = useRef(draft?.startedAt ?? new Date().toISOString()), saved = useRef(false), total = useRef(0);
+  const started = useRef(draft?.startedAt ?? new Date().toISOString()), saved = useRef(false), total = useRef(0), half = useRef(false);
   const index = draft?.sessionIndex ?? completed(logs) % (g?.sessions.length ?? 1), session = g?.sessions[index];
   useEffect(() => stopVoice, []);
   useEffect(() => { // telefonning «orqaga» tugmasi mashg'ulotni tasodifan yopmasin
@@ -50,7 +52,9 @@ export default function Workout() {
   const item = plan[pos], e = item?.exercise, rx = useMemo(() => (profile && item && g ? prescribe(item, profile, logs, g.week, ready) : null), [item, ready, logs]);
 
   useEffect(() => { if (rx) { setWeight(sets.length ? sets[sets.length - 1].weight : rx.weight); setReps(rx.reps); } }, [e?.id, rx, sets.length]);
-  useEffect(() => { setCounting(false); }, [stage, pos, sets.length]);
+  // Kechiktirilgan amal (tayyorlanish, tomon almashtirish) boshqa set yoki mashqqa o'tib ketmasin
+  const delay = useRef<ReturnType<typeof setTimeout> | undefined>(undefined), armed = useRef(false), later = (f: () => void, ms: number) => { clearTimeout(delay.current); delay.current = setTimeout(f, ms); };
+  useEffect(() => { setCounting(false); armed.current = false; half.current = false; return () => clearTimeout(delay.current); }, [stage, e?.id, sets.length, swap, quit]);
   const w = g && session?.warmup[warm];
   useEffect(() => { if (stage === 'warmup') { setEnd(Date.now() + 45000); total.current = 45; if (warm > 0 && w) say(w.id); } }, [stage, warm]);
 
@@ -58,9 +62,8 @@ export default function Workout() {
     if (stage === 'warmup' && l === 0) nextWarm();
     if (stage === 'rest') { if (l === 10 && restTotal > 20) say('p_rest_10'); if (l === 0) { say('p_rest_end'); setEnd(null); setStage('set'); } }
     if (stage === 'set' && e?.hold && l === Math.round(total.current / 2) && total.current >= 20) say('p_hold_half');
-    if (stage === 'set' && e?.hold && l === 0) { setEnd(null); if (e.perSide && !half.current) { half.current = true; say('p_other_side'); setTimeout(() => hold(), 3500); } else completeSet(reps); }
+    if (stage === 'set' && e?.hold && l === 0) { setEnd(null); if (e.perSide && !half.current) { half.current = true; say('p_other_side'); later(hold, 3500); } else completeSet(reps); }
   });
-  const half = useRef(false);
   if (!profile || !g || !session) return null;
   const persist = (o: string[], it: ExerciseLog[], p: number) => save({ draft: { sessionIndex: index, startedAt: started.current, readiness: ready, items: it, pos: p, order: o } });
 
@@ -68,7 +71,13 @@ export default function Workout() {
   function toMain() { const o = session!.items.map((x) => x.exercise.id); setEnd(null); setStage('set'); persist(o, [], 0); say('p_main', o[0]); }
   function nextWarm() { if (warm + 1 < session!.warmup.length) setWarm(warm + 1); else toMain(); }
   function hold() { total.current = reps; setEnd(Date.now() + reps * 1000); }
-  function startSet() { half.current = false; if (e!.hold) { say('p_ready'); setTimeout(() => hold(), 4000); setCounting(true); return; } setCounting(true); setTimeout(() => setRestart((x) => x + 1), settings.voice ? 4000 : 300); say('p_ready'); }
+  function startSet() { half.current = false; if (e!.hold) { say('p_ready'); later(hold, settings.voice ? 5200 : 1500); setCounting(true); return; } setCounting(true); go(settings.voice ? 5000 : 300); say('p_ready'); }
+  function go(ms: number) { armed.current = false; later(() => { armed.current = true; setRestart((x) => x + 1); }, ms); }
+  function onRep(n: number) {
+    if (!armed.current || e!.hold) return; const both = ALTERNATING.includes(e!.id), k = both ? n / 2 : n; if (k % 1 || k > reps) return;
+    if (settings.count && k <= NUMBERS.length) say(`n_${k}`);
+    if (k === reps) { armed.current = false; if (e!.perSide && !both && !half.current) { half.current = true; later(() => { say('p_other_side'); go(3500); }, 900); } }
+  }
   function completeSet(r: number) {
     const s = [...sets, { reps: r, weight }]; setSets(s); setEnd(null);
     if (s.length >= rx!.sets) { stopVoice(); say('p_set_done'); return setStage('rate'); }
@@ -100,7 +109,7 @@ export default function Workout() {
   return <View style={{ flex: 1, backgroundColor: C.stage, paddingTop: insets.top + 8 }}>
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16 }}><BackBtn dark onPress={() => setQuit(true)} /><View style={{ flex: 1, gap: 6 }}><T size="xs" w="m" color={C.stageSub}>{warmup ? `Isinish: ${warm + 1} / ${session.warmup.length}` : `Mashq: ${pos + 1} / ${plan.length}`}</T><Meter track="rgba(255,255,255,.15)" color="#5CC4A6" pct={warmup ? 0 : ((pos + sets.length / Math.max(1, rx?.sets ?? 1)) / plan.length) * 100} /></View><Btn kind="stage" style={{ minHeight: 44, paddingVertical: 8, paddingHorizontal: 12 }} icon="sound" title="Tinglash" onPress={() => sayAlways(cur.id)} /></View>
     <Viewer label={`${cur.name} mashqining 3D ko'rinishi`} style={{ flex: 1, minHeight: 170 }} restartKey={restart} scene={{ cmd: 'show', id: cur.id, primary: [cur.muscle], secondary: cur.secondary }}
-      onRep={(n) => { if (counting && settings.count && !e?.hold && stage === 'set' && n <= Math.min(reps, NUMBERS.length)) { say(`n_${n}`); if (n >= reps) setCounting(false); } }} />
+      onRep={onRep} />
     <ScrollView style={{ flexGrow: 0, maxHeight: '58%', backgroundColor: C.bg, borderTopLeftRadius: 26, borderTopRightRadius: 26 }} contentContainerStyle={{ padding: 18, paddingBottom: insets.bottom + 18, gap: 12 }}>
       {quit ? <><T size="lg" w="b">Mashg'ulotni tugatasizmi?</T><T color={C.sub}>Bajarilgan mashqlar saqlanadi. Davom ettirmoqchi bo'lsangiz, bugunning o'zida qaytishingiz mumkin.</T><Btn title="Davom etaman" onPress={() => setQuit(false)} /><Btn kind="soft" title="Keyinroq qaytaman" onPress={leave} /><Btn kind="danger" title="Tugatish" onPress={() => { setQuit(false); finish(sets.length ? [...items, { exId: e!.id, sets, effort: 2, pain: false }] : items); }} /></>
         : swap ? <><T size="lg" w="b">Qaysi biriga almashtiramiz?</T><Card>{alts.length ? alts.map((a) => <Row key={a.id} title={a.name} sub={a.level === 2 ? "O'rtacha" : 'Oson'} onPress={() => replace(a.id)} />) : <T color={C.sub}>Sizga mos boshqa mashq yo'q. O'tkazib yuborishingiz mumkin.</T>}</Card><Btn kind="line" title="O'tkazib yuborish" onPress={() => { setSwap(false); rateSkip(); }} /><Btn kind="soft" title="Orqaga" onPress={() => setSwap(false)} /></>
