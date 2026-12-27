@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """MakeHuman (CC0) bazasidan yengil 3D manken yasaydi: skelet, vaznlar va mushaklar xaritasi bilan.
-Ishlatish: python3 build_body.py <makehuman fayllari papkasi> <chiqish.json>
+Ishlatish: python3 build_body.py <makehuman fayllari papkasi> <chiqish.json> [male|female]
 Kerakli fayllar: base.obj, default.mhskel, default_weights.mhw va *.target (makehumancommunity/makehuman, data/)."""
 import base64, json, pathlib, sys
 import numpy as np
 from scipy import sparse
 
 src, out = pathlib.Path(sys.argv[1]), sys.argv[2]
+FEMALE = len(sys.argv) > 3 and sys.argv[3] == "female"
 V, F, g = [], [], None
 for l in open(src / "base.obj"):
     if l.startswith("v "): V.append([float(x) for x in l.split()[1:4]])
@@ -17,9 +18,10 @@ def target(name, k):
     for l in open(src / name):
         if l.startswith("#") or not l.strip(): continue
         i, x, y, z = l.split(); V[int(i)] += k * np.array([float(x), float(y), float(z)])
-target("caucasian-male-young.target", .5); target("asian-male-young.target", .5)
-target("universal-male-young-maxmuscle-averageweight.target", .62)
-target("male-young-averagemuscle-averageweight-idealproportions.target", .7)
+sex = "female" if FEMALE else "male"
+target(f"caucasian-{sex}-young.target", .5); target(f"asian-{sex}-young.target", .5)
+target(f"universal-{sex}-young-averagemuscle-averageweight.target" if FEMALE else "universal-male-young-maxmuscle-averageweight.target", .9 if FEMALE else .62)
+target(f"{sex}-young-averagemuscle-averageweight-idealproportions.target", .7)
 
 skel = json.load(open(src / "default.mhskel")); W = json.load(open(src / "default_weights.mhw"))["weights"]
 J = lambda n: V[skel["joints"][n]].mean(0)
@@ -86,10 +88,60 @@ for _ in range(60): P = P * (1 - fw * .6) + (L @ P) * (fw * .6)
 ff = np.clip(((pos['footL'][1] + .01) - P[:, 1]) / .02, 0, 1)[:, None]
 for _ in range(14): P = P * (1 - ff * .5) + (L @ P) * (ff * .5)
 
+def st(a, b, v): q = np.clip((v - a) / (b - a), 0, 1); return q * q * (3 - 2 * q)
 def normals(P):
     N = np.zeros_like(P); fn = np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]])
     for i in range(3): np.add.at(N, T[:, i], fn)
     return N / np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9)
+extra = np.zeros((n, 0))
+if FEMALE: # yopiq sport kiyimi: uzun yengli ko'ylak, leggins, sport ro'moli
+    bw0 = lambda *b: sum(S[:, BONES.index(i)] for i in b)
+    x, y, z = P.T; hy, ny0, ty = pos["head"][1], pos["neck"][1], pos["thighL"][1]
+    hand = np.clip(bw0("handL", "handR", "fing1L", "fing1R", "fing2L", "fing2R") * 2, 0, 1); feet = np.clip(bw0("footL", "footR", "toesL", "toesR") * 2, 0, 1)
+    hz = pos["head"][2]; top_y = y.max()
+    A1 = np.abs(x); armw = np.clip(bw0("armL", "armR", "foreL", "foreR", "twistL", "twistR", "handL", "handR", "fing1L", "fing1R", "fing2L", "fing2R"), 0, 1)
+    fc = (hy + .035 + top_y) / 2 - .050; face = st(1.35, .65, np.sqrt((x / .064) ** 2 + ((y - fc) / .074) ** 2)) * st(hz + .0, hz + .05, z)
+    scarf = np.maximum(st(ny0 - .055, ny0 - .015, y) * st(.150, .105, A1), st(ny0 + .02, ny0 + .05, y)) * (1 - face) * (1 - armw)
+    shirt = np.clip(st(ty - .09, ty - .05, y) * (1 - scarf) * (1 - face) * (1 - np.clip(hand * 1.0, 0, 1)), 0, 1)
+    Q = P.copy()
+    def oval(Q, w, ys, ax_, bf, bb, cz):
+        """Vertekslarni berilgan balandlikdagi silliq oval kesimga chiqaradi (w = kuchi)."""
+        yy = Q[:, 1]; a, f, k, c = (np.interp(yy, ys, v) for v in (ax_, bf, bb, cz)); dz = Q[:, 2] - c; r = np.hypot(Q[:, 0], dz) + 1e-9; cs, sn = Q[:, 0] / r, dz / r
+        bz = np.where(sn > 0, f, k); R = 1 / ((np.abs(cs) / a) ** 2.3 + (np.abs(sn) / bz) ** 2.3) ** (1 / 2.3); s = (R / r - 1) * w + 1
+        Q = Q.copy(); Q[:, 0] *= s; Q[:, 2] = c + dz * s; return Q
+    # tunika kesimi: beldan torayib ketmaydigan to'g'ri bichim
+    ys = np.array([ty - .02, ty + .06, ty + .17, pos["chest"][1] + .05, pos["chest"][1] + .16, pos["armL"][1] - .04, ny0 - .03]); cz = np.interp(ys, [ty, pos["chest"][1], ny0], [.012, .010, .005])
+    TA = np.array([.184, .180, .160, .148, .153, .150, .108]); TF = np.array([.118, .118, .117, .120, .122, .104, .075]); TB = np.array([.142, .138, .112, .110, .118, .108, .080])
+    tw = np.clip(1 - armw * 1.6, 0, 1) * st(ty - .05, ty + .02, y) * st(ny0 - .01, ny0 - .09, y); Q = oval(Q, tw, ys, TA, TF, TB, cz); y0 = Q[:, 1:2].copy()
+    for _ in range(4): # mato ostidagi mayda shakllar bilinmasin
+        for _ in range(40): Q = Q * (1 - tw[:, None] * .6) + (L @ Q) * (tw[:, None] * .6)
+        Q[:, 1:2] = y0 + (Q[:, 1:2] - y0) * .35; Q = oval(Q, tw, ys, TA, TF, TB, cz)
+    # ro'mol: bosh gumbazi, so'ng yelkaga ochilib tushadi
+    hs = np.array([ny0 - .05, ny0 + .0, ny0 + .05, hy + .02, hy + .07, hy + .12, top_y - .03]); hw = (1 - face) * st(ny0 - .06, ny0 - .01, y) * st(top_y - .005, top_y - .05, y) * (1 - armw)
+    Q = oval(Q, hw, hs, np.array([.125, .094, .080, .083, .088, .088, .066]), np.array([.080, .076, .076, .086, .094, .098, .075]), np.array([.092, .086, .088, .098, .106, .104, .078]), np.array([.010, .012, .020, hz - .012, hz - .008, hz - .008, hz - .008]))
+    soft = np.clip(scarf + tw + shirt * (1 - armw) * .6, 0, 1)[:, None]
+    for _ in range(26): Q = Q * (1 - soft * .5) + (L @ Q) * (soft * .5)
+    Q = oval(Q, tw, ys, TA, TF, TB, cz); N0 = normals(Q)
+    for _ in range(5): N0 = L @ N0
+    N0 /= np.linalg.norm(N0, axis=1, keepdims=True)
+    P = Q + N0 * (shirt * (.004 + .005 * armw) + scarf * .010)[:, None] * (1 - tw[:, None])
+    # tunika etagi: alohida halqa, eng yaqin tana nuqtasidan suyak vaznlari va mushak rangini oladi
+    from scipy.spatial import cKDTree
+    K, RR = 72, 13; th = np.linspace(0, 2 * np.pi, K, endpoint=False); hemv = []
+    near_y = lambda yy: (np.abs(P[:, 1] - yy) < .014) & (armw < .05)
+    for r in range(RR):
+        v = r / (RR - 1); yy = ty + .085 - v * .265; Bm = P[near_y(yy)]; dz = Bm[:, 2] - .012; ang = np.arctan2(dz, Bm[:, 0]); rad = np.hypot(Bm[:, 0], dz)
+        body_r = np.array([max(rad[np.abs((ang - q + np.pi) % (2 * np.pi) - np.pi) < .16], default=0) for q in th])
+        prof = 1 / ((np.abs(np.cos(th)) / (.186 + .014 * v)) ** 2.2 + (np.abs(np.sin(th)) / np.where(np.sin(th) > 0, .122 + .034 * v, .142 + .012 * v)) ** 2.2) ** (1 / 2.2)
+        want = np.maximum(prof, body_r + .010); e = min(1, v / .3); R = body_r * .985 * (1 - e) + want * e + .0 
+        for _ in range(4): R = .5 * R + .25 * (np.roll(R, 1) + np.roll(R, -1))
+        R *= 1 + .014 * v * np.cos(th * 9); hemv.append(np.stack([R * np.cos(th), np.full(K, yy), .012 + R * np.sin(th)], 1))
+    HV = np.concatenate(hemv); base_n = n; src_i = np.nonzero((armw < .05) & (y < ty + .12) & (y > ty - .3))[0]; dist, near = cKDTree(P[src_i]).query(HV, k=12); wn = 1 / (dist + .01); wn /= wn.sum(1, keepdims=True)
+    HS = (S[src_i][near] * wn[..., None]).sum(1); G = HS.reshape(RR, K, -1)
+    for _ in range(10): G = .5 * G + .25 * (np.roll(G, 1, 1) + np.roll(G, -1, 1))
+    HS = G.reshape(RR * K, -1)
+    HT = np.array([[t0, t1, t2] for r in range(RR - 1) for c in range(K) for i, j, k2, l in [(r * K + c, r * K + (c + 1) % K, (r + 1) * K + c, (r + 1) * K + (c + 1) % K)] for t0, t1, t2 in ((i, j, k2), (j, l, k2))])
+    extra = np.stack([shirt, scarf, 0 * x, 0 * x], 1)
 N = normals(P); Ns = N.copy()
 for _ in range(6): Ns = L @ Ns
 Ns /= np.linalg.norm(Ns, axis=1, keepdims=True)
@@ -129,9 +181,36 @@ for _ in range(2): M = .5 * M + .5 * (L @ M)
 M = np.clip(M, 0, 1)
 
 # kiyim: shorti (qorong'iroq rang)
-cloth = st(hipY - .20, hipY - .19, y) * st(hipY + .10, hipY + .09, y) * np.clip(bw("hips") + thigh + bw("spine"), 0, 1) * (1 - np.clip(bw("handL","handR","fing1L","fing1R","fing2L","fing2R","twistL","twistR") * 3, 0, 1))
-shoes = st(ankY + .015, ankY + .005, y) * np.clip(bw("footL", "footR", "toesL", "toesR", "shinL", "shinR"), 0, 1)
-ext = np.stack([cloth, shoes], 1)
+cloth = st(ankY + .015, ankY + .05, y) * st(hipY + .115, hipY + .075, y) * np.clip(bw("hips") + thigh + shin + bw("footL", "footR"), 0, 1) * (1 - np.clip(bw("handL", "handR", "fing1L", "fing1R", "fing2L", "fing2R", "twistL", "twistR") * 3, 0, 1)) if FEMALE else st(hipY - .215, hipY - .175, y) * st(hipY + .115, hipY + .075, y) * np.clip(bw("hips") + thigh + bw("spine"), 0, 1) * (1 - np.clip(bw("handL","handR","fing1L","fing1R","fing2L","fing2R","twistL","twistR") * 3, 0, 1))
+shoes = st(ankY + .03, ankY - .005, y) * np.clip(bw("footL", "footR", "toesL", "toesR", "shinL", "shinR"), 0, 1)
+ext = np.concatenate([np.stack([cloth, shoes], 1), extra], 1)
+
+if FEMALE:
+    # etakda mushak ranglari yaxlit: oldi yuqorida qorin, pastda son oldi, orqasi dumba
+    vv = np.repeat(np.arange(RR) / (RR - 1), K); sn = np.tile(np.sin(th), RR); fr = st(-.35, -.05, sn); g = np.zeros((RR * K, len(MUS)))
+    g[:, MUS.index("core")] = fr * st(.36, .28, vv); g[:, MUS.index("quads")] = fr * st(.28, .36, vv); g[:, MUS.index("glutes")] = 1 - fr
+    P = np.concatenate([P, HV]); S = np.concatenate([S, HS]); T = np.concatenate([T, HT + n]); M = np.concatenate([M, g.reshape(RR * K, -1)])
+    ext = np.concatenate([ext, np.tile([0, 0, 1, 0, 0, 0], (RR * K, 1))]); n = len(P)
+# krossovka: oyoq panjasi o'rniga silliq shakl (tovondan uchigacha kesimlar)
+bi = BONES.index; add = []
+for s in "LR":
+    A0, B0 = pos["foot" + s], pos["toes" + s]; d = (B0 - A0) * [1, 0, 1]; d /= np.linalg.norm(d); w_ = np.array([d[2], 0, -d[0]]); fm = (S[:, bi("foot" + s)] + S[:, bi("toes" + s)] > .5)
+    q0 = (P[fm] - A0) @ d; heel, toe = q0.min() - .008, q0.max() + .010; NS, NR = 22, 20; ring = []; cx0 = ((P[fm] - A0) @ w_)
+    mid_ = lambda q: np.interp(q, [heel, 0, .12, toe], [0, 0, np.median(cx0[q0 > .10]) * .8, np.median(cx0[q0 > .15]) if (q0 > .15).any() else 0])
+    for i in range(NS):
+        u = i / (NS - 1); q = heel + (toe - heel) * (.5 - .5 * np.cos(np.pi * u)); g = (q - heel) / (toe - heel)
+        wd = np.interp(g, [0, .03, .08, .2, .45, .72, .9, .97, 1], [.012, .024, .031, .037, .039, .047, .043, .031, .016]); ht = np.interp(g, [0, .05, .2, .38, .6, .85, .95, 1], [.045, .088, .098, .090, .066, .046, .034, .018])
+        for j in range(NR):
+            a_ = 2 * np.pi * j / NR; ca, sa = np.cos(a_), np.sin(a_); X_ = np.sign(ca) * abs(ca) ** .75 * wd * (1 - .22 * max(sa, 0)); Y_ = ht * (.5 + .5 * np.sign(sa) * abs(sa) ** (.55 if sa < 0 else .85))
+            ring.append(A0 * [1, 0, 1] + d * q + w_ * (mid_(q) + X_) + [0, Y_, 0])
+    ring = np.array(ring); ring[:NR] = ring[:NR].mean(0); ring[-NR:] = ring[-NR:].mean(0); sw_ = np.zeros((len(ring), len(BONES))); tq = np.clip((((ring - A0) @ d) - ((B0 - A0) @ d) + .025) / .05, 0, 1); sw_[:, bi("toes" + s)] = tq; sw_[:, bi("foot" + s)] = 1 - tq
+    tr = [[i * NR + j, i * NR + (j + 1) % NR, (i + 1) * NR + j, (i + 1) * NR + (j + 1) % NR] for i in range(NS - 1) for j in range(NR)]
+    tr = [t3 for a_, b_, c_, d_ in tr for t3 in ((a_, b_, c_), (b_, d_, c_))]; add.append((ring, sw_, np.array(tr)))
+inside = (S[:, [bi(b + s) for b in ("foot", "toes") for s in "LR"]].sum(1) > .6) & (P[:, 1] < pos["footL"][1] + .004); T = T[~inside[T].any(1)]
+for ring, sw_, tr in add:
+    c0 = ring.mean(0); f0 = ring[tr[len(tr) // 2]]; nn = np.cross(f0[1] - f0[0], f0[2] - f0[0]); tr = tr if nn @ (f0.mean(0) - c0) > 0 else tr[:, ::-1]
+    k0 = len(P); P = np.concatenate([P, ring]); S = np.concatenate([S, sw_]); T = np.concatenate([T, tr + k0]); M = np.concatenate([M, np.zeros((len(ring), M.shape[1]))]); e0 = np.zeros((len(ring), ext.shape[1])); e0[:, 1] = 1; ext = np.concatenate([ext, e0])
+keep = np.unique(T); mp = -np.ones(len(P), int); mp[keep] = np.arange(len(keep)); P, S, M, ext, T = P[keep], S[keep], M[keep], ext[keep], mp[T]; n = len(P)
 
 top = np.argsort(-S, 1)[:, :4]; wt = np.take_along_axis(S, top, 1); wt /= wt.sum(1, keepdims=True)
 wq = np.round(wt * 255).astype(int); wq[:, 0] += 255 - wq.sum(1)
@@ -140,7 +219,7 @@ lo3, hi3 = P.min(0), P.max(0)
 res = dict(license="MakeHuman base mesh, CC0 1.0", count=n, min=lo3.tolist(), max=hi3.tolist(),
   pos=b64(np.round((P - lo3) / (hi3 - lo3) * 65535).astype("<u2")), index=b64(T.astype("<u2")),
   skinIndex=b64(top.astype("u1")), skinWeight=b64(wq.astype("u1")),
-  mus=b64(np.round(np.concatenate([M, ext], 1) * 255).astype("u1")), muscles=MUS,
+  mus=b64(np.round(np.concatenate([M, ext], 1) * 255).astype("u1")), muscles=MUS, channels=len(MUS) + ext.shape[1],
   bones=[dict(name=b, parent=PARENT[b], pos=np.round(pos[b], 5).tolist()) for b in BONES], tips={k: np.round(v, 5).tolist() for k, v in tips.items()})
 json.dump(res, open(out, "w"), separators=(",", ":"))
 print("verts", n, "tris", len(T), "KB", len(json.dumps(res)) // 1024)

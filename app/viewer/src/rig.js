@@ -1,6 +1,9 @@
 // Manken skeleti: gavda FK bilan, qo'l va oyoqlar IK bilan boshqariladi. Birlik: metr. +Z old tomon, +X mankenning chap tomoni.
 import * as THREE from 'three';
-import body from '../body.json';
+import male from '../body.json';
+import female from '../body_female.json';
+
+const FEMALE = window.FIT_SEX === 'female', body = FEMALE ? female : male;
 
 const V = (a) => new THREE.Vector3(...a);
 const D = Math.PI / 180;
@@ -39,27 +42,29 @@ export function buildBody() {
   g.setAttribute('skinIndex', new THREE.BufferAttribute(bytes(body.skinIndex), 4));
   g.setAttribute('skinWeight', new THREE.BufferAttribute(bytes(body.skinWeight), 4, true));
   const m = bytes(body.mus);
-  const ib = new THREE.InterleavedBuffer(m, 12);
+  const ch = body.channels || 12, ib = new THREE.InterleavedBuffer(m, ch);
   for (let k = 0; k < 3; k++) g.setAttribute('m' + k, new THREE.InterleavedBufferAttribute(ib, 4, k * 4, true));
+  g.setAttribute('m3', ch > 12 ? new THREE.InterleavedBufferAttribute(ib, 4, 12, true) : new THREE.BufferAttribute(new Uint8Array(n * 4), 4, true)); // ko'ylak, ro'mol
   g.computeVertexNormals();
 
   const uniforms = { uMus: { value: Array.from({ length: 10 }, () => new THREE.Vector4(0, 0, 0, 0)) },
-    uCloth: { value: new THREE.Color('#1d2f2a') }, uShoe: { value: new THREE.Color('#0f1917') } };
-  const mat = new THREE.MeshStandardMaterial({ color: '#a9b3ad', roughness: 0.72, metalness: 0.02 });
+    uCloth: { value: new THREE.Color('#1d2f2a') }, uShoe: { value: new THREE.Color(FEMALE ? '#dfe7e4' : '#0f1917') }, uTop: { value: new THREE.Color('#5f8c94') }, uScarf: { value: new THREE.Color('#2f5560') } };
+  const mat = new THREE.MeshStandardMaterial({ color: '#a9b3ad', roughness: 0.72, metalness: 0.02, side: FEMALE ? THREE.DoubleSide : THREE.FrontSide });
   mat.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, uniforms);
     sh.vertexShader = sh.vertexShader
-      .replace('#include <common>', '#include <common>\nattribute vec4 m0;attribute vec4 m1;attribute vec4 m2;varying vec4 vM0;varying vec4 vM1;varying vec4 vM2;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvM0=m0;vM1=m1;vM2=m2;');
+      .replace('#include <common>', '#include <common>\nattribute vec4 m0;attribute vec4 m1;attribute vec4 m2;attribute vec4 m3;varying vec4 vM0;varying vec4 vM1;varying vec4 vM2;varying vec4 vM3;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvM0=m0;vM1=m1;vM2=m2;vM3=m3;');
     const lines = Array.from({ length: 10 }, (_, i) => {
       const c = `vM${Math.floor(i / 4)}.${'xyzw'[i % 4]}`;
       return `{float w=smoothstep(.35,.62,${c})*uMus[${i}].w;base=mix(base,uMus[${i}].rgb,w);gl+=uMus[${i}].rgb*w*.10;}`;
     }).join('\n');
     sh.fragmentShader = sh.fragmentShader
-      .replace('#include <common>', '#include <common>\nuniform vec4 uMus[10];uniform vec3 uCloth;uniform vec3 uShoe;varying vec4 vM0;varying vec4 vM1;varying vec4 vM2;')
+      .replace('#include <common>', '#include <common>\nuniform vec4 uMus[10];uniform vec3 uCloth;uniform vec3 uShoe;uniform vec3 uTop;uniform vec3 uScarf;varying vec4 vM0;varying vec4 vM1;varying vec4 vM2;varying vec4 vM3;')
       .replace('#include <color_fragment>', `#include <color_fragment>
         vec3 base=diffuseColor.rgb;vec3 gl=vec3(0.);
         base=mix(base,uCloth,smoothstep(.45,.55,vM2.z));base=mix(base,uShoe,smoothstep(.45,.55,vM2.w));
+        base=mix(base,uTop,smoothstep(.45,.55,vM3.x));base=mix(base,uScarf,smoothstep(.45,.55,vM3.y));
         ${lines}
         diffuseColor.rgb=base;`)
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance+=gl;');

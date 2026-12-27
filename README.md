@@ -5,7 +5,7 @@ Zalga endi boradigan yoki uyda mashq qiladigan odam uchun cho'ntakdagi trener. A
 - **Reja**: jins, yosh, bo'y, vazn, maqsad, joy, jihoz, faollik va sog'liq holatiga qarab haftalik reja.
 - **Trener qarori**: boshlang'ich yuk, keyin har mashg'ulot natijasiga qarab yuk va takror oshadi yoki kamayadi.
 - **Tiklanish**: har mushak qachon tayyor bo'lishi hisoblanadi, 3D tanada ko'rinadi, bugun mashqmi yoki dammi, ilova aytadi.
-- **Mashq rejimi**: 3D manken, erkak ovozida tushuntirish, sanash, dam taymeri, almashtirish, og'riq belgisi.
+- **Mashq rejimi**: 3D manken (erkak yoki sport kiyimidagi ayol), erkak ovozida tushuntirish, sanash, dam taymeri, almashtirish, og'riq belgisi.
 - **Ovqat**: kaloriya va oqsil hisobi, bir kunlik namuna, qo'shimchalar bo'yicha holatga mos maslahat.
 
 > Tibbiy matnlar, taqiqlar va dozalar **hali mutaxassis tekshiruvidan o'tmagan**: [docs/MUTAXASSIS-UCHUN.md](docs/MUTAXASSIS-UCHUN.md).
@@ -28,5 +28,6 @@ npx expo start
 
 ## O'zgartirish kiritilganda
 - Mashq yoki trener gapi matni: `tools/gen_voice.py` bilan ovoz qayta yoziladi (faqat o'zgargani), keyin `node tools/voice_index.mjs`. Test eskirgan ovozni topadi.
+- 3D model: `python3 tools/model/build_body.py <mh> app/viewer/body.json male` va `app/viewer/body_female.json female`, keyin `npm run viewer`.
 - 3D harakat: `viewer/src/moves.js`, keyin `npm run viewer`.
 - Qoida yoki sog'liq ma'lumoti: `npx tsx ../tools/export_review.ts > ../docs/MUTAXASSIS-UCHUN.md`.

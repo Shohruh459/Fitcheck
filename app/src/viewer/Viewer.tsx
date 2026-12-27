@@ -2,15 +2,18 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { View } from 'react-native';
 import { WebView } from 'react-native-webview';
 import { T } from '../ui';
+import { Sex } from '../engine/types';
+import { useApp } from '../store';
 import { uz } from '../lib/uz';
 import { VIEWER_HTML } from './html';
 import { ViewerProps } from './types';
 
 /** 3D manken (three.js) ilova ichidagi sahifada chiziladi. Internet kerak emas. */
-export function Viewer({ scene, playing = true, visible = true, restartKey = 0, onRep, style, label }: ViewerProps) {
+export function Viewer(p: ViewerProps) { const sex = useApp().profile?.sex ?? 'male'; return <Inner key={sex} sex={sex} {...p} />; }
+function Inner({ scene, playing = true, visible = true, restartKey = 0, onRep, style, label, sex }: ViewerProps & { sex: Sex }) {
   const ref = useRef<WebView<object>>(null), [ready, setReady] = useState(false), [failed, setFailed] = useState(false), [gen, setGen] = useState(0);
   const key = JSON.stringify(scene), first = useRef(key);
-  const html = useMemo(() => VIEWER_HTML.replace('/*INIT*/', () => `window.FIT_INIT=${JSON.stringify(first.current)}`), []);
+  const html = useMemo(() => VIEWER_HTML.replace('/*INIT*/', () => `window.FIT_SEX='${sex}';window.FIT_INIT=${JSON.stringify(first.current)}`), []);
   const send = (o: object) => { const s = JSON.stringify(o); ref.current?.injectJavaScript(`window.fit&&window.fit[${JSON.stringify((o as { cmd: string }).cmd)}](${s});true;`); };
   useEffect(() => { if (ready) send(scene); }, [key, ready]);
   useEffect(() => { if (ready) send({ cmd: 'play', on: playing }); }, [playing, ready, key]);
