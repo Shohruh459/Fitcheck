@@ -119,7 +119,7 @@ export default function Workout() {
                 : <><View><T size="xl" w="x">{cur.name}</T><T color={C.sub}><T w="s" color={C.red}>{MUSCLE_NAME[cur.muscle]}</T>{`. ${sets.length + 1}-set, jami ${rx!.sets}${e!.perSide ? ', har tomonga' : ''}`}</T></View>
                   {item.warnings.map((x) => <Note key={x} kind="warn">{x}</Note>)}
                   {end !== null ? <><T size="huge" w="x" center color={C.green}>{clock(left)}</T><Btn title="Tugatdim" onPress={() => completeSet(Math.max(1, reps - left))} /></>
-                    : <><View style={{ flexDirection: 'row', gap: 18 }}>{e!.load && <Stepper value={weight} onChange={setWeight} step={e!.load.step} unit={e!.load.pair ? "kg, bir qo'lda" : 'kg'} max={400} />}<Stepper value={reps} onChange={setReps} step={e!.hold ? 5 : 1} min={e!.hold ? 5 : 1} max={e!.hold ? 180 : 50} unit={unit} /></View>
+                    : <><View style={{ flexDirection: 'row', gap: 18 }}>{e!.load && <Stepper value={weight} onChange={setWeight} step={e!.load.step} unit={e!.load.pair ? 'kg ×2' : 'kg'} max={400} />}<Stepper value={reps} onChange={setReps} step={e!.hold ? 5 : 1} min={e!.hold ? 5 : 1} max={e!.hold ? 180 : 50} unit={unit} /></View>
                       {!sets.length && <T size="sm" color={C.sub}>{rx!.note}</T>}
                       {counting ? <Btn icon="check" title={e!.hold ? 'Tayyorlaning…' : 'Set tugadi'} disabled={e!.hold} onPress={() => completeSet(reps)} /> : <><Btn icon="play" title="Setni boshlash" onPress={startSet} />{!e!.hold && <Btn kind="soft" icon="check" title="Set tugadi" onPress={() => completeSet(reps)} />}</>}
                       <Btn kind="line" icon="swap" title="Almashtirish" onPress={() => setSwap(true)} /></>}</>}
