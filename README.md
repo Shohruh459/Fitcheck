@@ -31,3 +31,7 @@ npx expo start
 - 3D model: `python3 tools/model/build_body.py <mh> app/viewer/body.json male` va `app/viewer/body_female.json female`, keyin `npm run viewer`.
 - 3D harakat: `viewer/src/moves.js`, keyin `npm run viewer`.
 - Qoida yoki sog'liq ma'lumoti: `npx tsx ../tools/export_review.ts > ../docs/MUTAXASSIS-UCHUN.md`.
+
+## Brauzer versiyasi
+
+`./tools/build_pages.sh` ilovani `docs/` papkasiga yig'adi. GitHub Pages (Settings, Pages, shu shox, `/docs`) yoqilsa, https://shohruh459.github.io/Fitcheck/ manzilida ochiladi.
