@@ -48,8 +48,8 @@ export function buildBody() {
   g.computeVertexNormals();
 
   const uniforms = { uMus: { value: Array.from({ length: 10 }, () => new THREE.Vector4(0, 0, 0, 0)) },
-    uCloth: { value: new THREE.Color('#1d2f2a') }, uShoe: { value: new THREE.Color(FEMALE ? '#dfe7e4' : '#0f1917') }, uTop: { value: new THREE.Color('#5f8c94') }, uScarf: { value: new THREE.Color('#2f5560') } };
-  const mat = new THREE.MeshStandardMaterial({ color: '#a9b3ad', roughness: 0.72, metalness: 0.02, side: FEMALE ? THREE.DoubleSide : THREE.FrontSide });
+    uCloth: { value: new THREE.Color(FEMALE ? '#2b3f47' : '#1d2f2a') }, uShoe: { value: new THREE.Color(FEMALE ? '#dfe7e4' : '#0f1917') }, uTop: { value: new THREE.Color('#5f8c94') }, uScarf: { value: new THREE.Color('#2f5560') } };
+  const mat = new THREE.MeshStandardMaterial({ color: '#a9b3ad', roughness: 0.72, metalness: 0.02 });
   mat.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, uniforms);
     sh.vertexShader = sh.vertexShader
@@ -169,8 +169,8 @@ export function applyPose(rigB, p) {
       const c = Math.min(1, (S.T1 ** 2 + L * L - S.T2 ** 2) / (2 * S.T1 * L)), sn = Math.sqrt(Math.max(0, 1 - c * c));
       t = dn.multiplyScalar(c).addScaledVector(pp, sn).multiplyScalar(S.T1); sh = d.clone().sub(t);
     }
-    let hl = new THREE.Vector3().crossVectors(sh, t); if (hl.length() < 0.004) hl = new THREE.Vector3().crossVectors(kp, t); hl.normalize();
-    if (hl.dot(new THREE.Vector3().crossVectors(kp, t)) < 0) hl.negate();
+    // tizza faqat bir tomonga bukiladi: o'q bukilishdan olinadi, oyoq deyarli to'g'ri bo'lsa tizza yo'nalishidan
+    let hl = new THREE.Vector3().crossVectors(t, sh); if (hl.length() < 0.06 * S.T1 * S.T2) hl = new THREE.Vector3().crossVectors(kp, t); hl.normalize();
     R['thigh' + s] = rotBetween(S.t0, S.hl0, t, hl); P['shin' + s] = H.clone().add(t);
     R['shin' + s] = rotBetween(S.s0, S.hs0, sh, hl); P['foot' + s] = P['shin' + s].clone().add(sh);
     R['foot' + s] = l.follow !== undefined ? R['shin' + s].clone().multiply(euler([l.follow, 0, 0])) : footR;

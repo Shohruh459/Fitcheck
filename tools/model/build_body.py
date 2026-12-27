@@ -94,7 +94,7 @@ def normals(P):
     for i in range(3): np.add.at(N, T[:, i], fn)
     return N / np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9)
 extra = np.zeros((n, 0))
-if FEMALE: # yopiq sport kiyimi: uzun yengli ko'ylak, leggins, sport ro'moli
+if FEMALE: # yopiq sport kiyimi: uzun yengli keng ko'ylak, keng sport shimi, sport ro'moli
     bw0 = lambda *b: sum(S[:, BONES.index(i)] for i in b)
     x, y, z = P.T; hy, ny0, ty = pos["head"][1], pos["neck"][1], pos["thighL"][1]
     hand = np.clip(bw0("handL", "handR", "fing1L", "fing1R", "fing2L", "fing2R") * 2, 0, 1); feet = np.clip(bw0("footL", "footR", "toesL", "toesR") * 2, 0, 1)
@@ -102,14 +102,14 @@ if FEMALE: # yopiq sport kiyimi: uzun yengli ko'ylak, leggins, sport ro'moli
     A1 = np.abs(x); armw = np.clip(bw0("armL", "armR", "foreL", "foreR", "twistL", "twistR", "handL", "handR", "fing1L", "fing1R", "fing2L", "fing2R"), 0, 1)
     fc = (hy + .035 + top_y) / 2 - .050; face = st(1.35, .65, np.sqrt((x / .064) ** 2 + ((y - fc) / .074) ** 2)) * st(hz + .0, hz + .05, z)
     scarf = np.maximum(st(ny0 - .055, ny0 - .015, y) * st(.150, .105, A1), st(ny0 + .02, ny0 + .05, y)) * (1 - face) * (1 - armw)
-    shirt = np.clip(st(ty - .09, ty - .05, y) * (1 - scarf) * (1 - face) * (1 - np.clip(hand * 1.0, 0, 1)), 0, 1)
+    shirt = np.clip(st(ty - .07, ty - .01, y) * (1 - scarf) * (1 - face) * (1 - np.clip(hand * 1.0, 0, 1)), 0, 1)
     Q = P.copy()
     def oval(Q, w, ys, ax_, bf, bb, cz):
         """Vertekslarni berilgan balandlikdagi silliq oval kesimga chiqaradi (w = kuchi)."""
         yy = Q[:, 1]; a, f, k, c = (np.interp(yy, ys, v) for v in (ax_, bf, bb, cz)); dz = Q[:, 2] - c; r = np.hypot(Q[:, 0], dz) + 1e-9; cs, sn = Q[:, 0] / r, dz / r
         bz = np.where(sn > 0, f, k); R = 1 / ((np.abs(cs) / a) ** 2.3 + (np.abs(sn) / bz) ** 2.3) ** (1 / 2.3); s = (R / r - 1) * w + 1
         Q = Q.copy(); Q[:, 0] *= s; Q[:, 2] = c + dz * s; return Q
-    # tunika kesimi: beldan torayib ketmaydigan to'g'ri bichim
+    # ko'ylak kesimi: beldan torayib ketmaydigan to'g'ri bichim
     ys = np.array([ty - .02, ty + .06, ty + .17, pos["chest"][1] + .05, pos["chest"][1] + .16, pos["armL"][1] - .04, ny0 - .03]); cz = np.interp(ys, [ty, pos["chest"][1], ny0], [.012, .010, .005])
     TA = np.array([.184, .180, .160, .148, .153, .150, .108]); TF = np.array([.118, .118, .117, .120, .122, .104, .075]); TB = np.array([.142, .138, .112, .110, .118, .108, .080])
     tw = np.clip(1 - armw * 1.6, 0, 1) * st(ty - .05, ty + .02, y) * st(ny0 - .01, ny0 - .09, y); Q = oval(Q, tw, ys, TA, TF, TB, cz); y0 = Q[:, 1:2].copy()
@@ -125,22 +125,14 @@ if FEMALE: # yopiq sport kiyimi: uzun yengli ko'ylak, leggins, sport ro'moli
     for _ in range(5): N0 = L @ N0
     N0 /= np.linalg.norm(N0, axis=1, keepdims=True)
     P = Q + N0 * (shirt * (.004 + .005 * armw) + scarf * .010)[:, None] * (1 - tw[:, None])
-    # tunika etagi: alohida halqa, eng yaqin tana nuqtasidan suyak vaznlari va mushak rangini oladi
-    from scipy.spatial import cKDTree
-    K, RR = 72, 13; th = np.linspace(0, 2 * np.pi, K, endpoint=False); hemv = []
-    near_y = lambda yy: (np.abs(P[:, 1] - yy) < .014) & (armw < .05)
-    for r in range(RR):
-        v = r / (RR - 1); yy = ty + .085 - v * .265; Bm = P[near_y(yy)]; dz = Bm[:, 2] - .012; ang = np.arctan2(dz, Bm[:, 0]); rad = np.hypot(Bm[:, 0], dz)
-        body_r = np.array([max(rad[np.abs((ang - q + np.pi) % (2 * np.pi) - np.pi) < .16], default=0) for q in th])
-        prof = 1 / ((np.abs(np.cos(th)) / (.186 + .014 * v)) ** 2.2 + (np.abs(np.sin(th)) / np.where(np.sin(th) > 0, .122 + .034 * v, .142 + .012 * v)) ** 2.2) ** (1 / 2.2)
-        want = np.maximum(prof, body_r + .010); e = min(1, v / .3); R = body_r * .985 * (1 - e) + want * e + .0 
-        for _ in range(4): R = .5 * R + .25 * (np.roll(R, 1) + np.roll(R, -1))
-        R *= 1 + .014 * v * np.cos(th * 9); hemv.append(np.stack([R * np.cos(th), np.full(K, yy), .012 + R * np.sin(th)], 1))
-    HV = np.concatenate(hemv); base_n = n; src_i = np.nonzero((armw < .05) & (y < ty + .12) & (y > ty - .3))[0]; dist, near = cKDTree(P[src_i]).query(HV, k=12); wn = 1 / (dist + .01); wn /= wn.sum(1, keepdims=True)
-    HS = (S[src_i][near] * wn[..., None]).sum(1); G = HS.reshape(RR, K, -1)
-    for _ in range(10): G = .5 * G + .25 * (np.roll(G, 1, 1) + np.roll(G, -1, 1))
-    HS = G.reshape(RR * K, -1)
-    HT = np.array([[t0, t1, t2] for r in range(RR - 1) for c in range(K) for i, j, k2, l in [(r * K + c, r * K + (c + 1) % K, (r + 1) * K + c, (r + 1) * K + (c + 1) % K)] for t0, t1, t2 in ((i, j, k2), (j, l, k2))])
+    # keng sport shimi: son va boldir bo'ylab erkin, to'piqda yig'ilgan
+    legw = np.clip(bw0("thighL", "thighR", "shinL", "shinR"), 0, 1) * (1 - shirt) * (1 - armw); ay_, ky = pos["footL"][1], pos["shinL"][1]
+    lw = (legw * st(ay_ + .02, ay_ + .06, y))[:, None]
+    for _ in range(30): P = P * (1 - lw * .5) + (L @ P) * (lw * .5)
+    N0 = normals(P)
+    for _ in range(8): N0 = L @ N0
+    N0 /= np.linalg.norm(N0, axis=1, keepdims=True)
+    P = P + N0 * lw * np.interp(y, [ay_ + .03, ay_ + .09, ky - .12, ky, ky + .15, ty], [.010, .026, .017, .021, .015, .010])[:, None]
     extra = np.stack([shirt, scarf, 0 * x, 0 * x], 1)
 N = normals(P); Ns = N.copy()
 for _ in range(6): Ns = L @ Ns
@@ -181,16 +173,10 @@ for _ in range(2): M = .5 * M + .5 * (L @ M)
 M = np.clip(M, 0, 1)
 
 # kiyim: shorti (qorong'iroq rang)
-cloth = st(ankY + .015, ankY + .05, y) * st(hipY + .115, hipY + .075, y) * np.clip(bw("hips") + thigh + shin + bw("footL", "footR"), 0, 1) * (1 - np.clip(bw("handL", "handR", "fing1L", "fing1R", "fing2L", "fing2R", "twistL", "twistR") * 3, 0, 1)) if FEMALE else st(hipY - .215, hipY - .175, y) * st(hipY + .115, hipY + .075, y) * np.clip(bw("hips") + thigh + bw("spine"), 0, 1) * (1 - np.clip(bw("handL","handR","fing1L","fing1R","fing2L","fing2R","twistL","twistR") * 3, 0, 1))
+cloth = st(ankY + .015, ankY + .05, y) * st(hipY + .30, hipY + .25, y) * (1 - np.clip(bw("armL", "armR", "foreL", "foreR", "handL", "handR", "fing1L", "fing1R", "fing2L", "fing2R", "twistL", "twistR") * 3, 0, 1)) if FEMALE else st(hipY - .215, hipY - .175, y) * st(hipY + .115, hipY + .075, y) * np.clip(bw("hips") + thigh + bw("spine"), 0, 1) * (1 - np.clip(bw("handL","handR","fing1L","fing1R","fing2L","fing2R","twistL","twistR") * 3, 0, 1))
 shoes = st(ankY + .03, ankY - .005, y) * np.clip(bw("footL", "footR", "toesL", "toesR", "shinL", "shinR"), 0, 1)
 ext = np.concatenate([np.stack([cloth, shoes], 1), extra], 1)
 
-if FEMALE:
-    # etakda mushak ranglari yaxlit: oldi yuqorida qorin, pastda son oldi, orqasi dumba
-    vv = np.repeat(np.arange(RR) / (RR - 1), K); sn = np.tile(np.sin(th), RR); fr = st(-.35, -.05, sn); g = np.zeros((RR * K, len(MUS)))
-    g[:, MUS.index("core")] = fr * st(.36, .28, vv); g[:, MUS.index("quads")] = fr * st(.28, .36, vv); g[:, MUS.index("glutes")] = 1 - fr
-    P = np.concatenate([P, HV]); S = np.concatenate([S, HS]); T = np.concatenate([T, HT + n]); M = np.concatenate([M, g.reshape(RR * K, -1)])
-    ext = np.concatenate([ext, np.tile([0, 0, 1, 0, 0, 0], (RR * K, 1))]); n = len(P)
 # krossovka: oyoq panjasi o'rniga silliq shakl (tovondan uchigacha kesimlar)
 bi = BONES.index; add = []
 for s in "LR":
