@@ -14,7 +14,7 @@ const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, 0.1, 3
 scene.add(new THREE.HemisphereLight('#f2fffb', '#3a4a45', 1.05));
 const key = new THREE.DirectionalLight('#fff4e6', 2.6); key.position.set(2.2, 4, 2.6); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 5; key.shadow.bias = -0.0006; key.shadow.normalBias = 0.02;
 Object.assign(key.shadow.camera, { left: -1.8, right: 1.8, top: 2.2, bottom: -1.8, near: 0.5, far: 10 }); scene.add(key, key.target);
-const rim = new THREE.DirectionalLight('#8fe3cf', 1.3); rim.position.set(-3, 2.5, -3); scene.add(rim);
+const rim = new THREE.DirectionalLight('#cfe4ee', 1.5); rim.position.set(-3, 2.5, -3); scene.add(rim);
 const floor = new THREE.Mesh(new THREE.CircleGeometry(1.75, 72), new THREE.ShadowMaterial({ opacity: 0.32 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
 const disc = new THREE.Mesh(new THREE.CircleGeometry(1.75, 72), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.07 })); disc.rotation.x = -Math.PI / 2; disc.position.y = -0.002; scene.add(disc);
 

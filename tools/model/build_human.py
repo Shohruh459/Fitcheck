@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""ara3d-data (MakeHuman, CC0 1.0) dan ilova modellarini yasaydi: tana, yuz, soch, kiyim, poyabzal, ro'mol, skelet va mushaklar xaritasi.
+"""ara3d-data (MakeHuman, CC0 1.0) dan ilova mankenlarini yasaydi: silliq (yuzsiz) bosh, bo'yin va qo'llar, kiyim, poyabzal, ro'mol, skelet va mushaklar xaritasi.
+Yuz, ko'z, qosh va soch natijaga umuman yozilmaydi.
 Ishlatish: python3 build_human.py <ara3d-data/assets> <default.mhskel va default_weights.mhw papkasi> <chiqish.json> male|female"""
 import base64, gzip, io, json, pathlib, struct, sys
 import numpy as np
@@ -22,9 +23,6 @@ def target(name, k):
     o, c, q = tm["targets"][name]; s = slice(o, o + c); u = lambda a: np.cumsum(a.astype(np.uint16), dtype=np.uint16)
     ax = [u(TG[a + "lo"][s].astype(np.uint16) | (TG[a + "hi"][s].astype(np.uint16) << 8)).astype(np.int16) for a in "xyz"]
     V[u(TG["idx"][s])] += np.stack(ax, 1) * q * k
-EX = "expression/units/caucasian/"
-EXPR = [(EX + "mouth-corner-puller", .38), (EX + "mouth-compression", .15), ("head/head-age-decr", .25)] + [(EX + f"eyebrows-{s_}-{w_}", k_) for s_ in ("left", "right") for w_, k_ in (("inner-up", .45), ("up", .18))]
-if FEM: EXPR += [("head/head-oval", .35), ("mouth/mouth-angles-up", .25)]
 MD = "macrodetails/"
 target(MD + f"caucasian-{sex}-young", .5); target(MD + f"asian-{sex}-young", .5)
 BUILD = {"averagemuscle-averageweight": .75, "averagemuscle-minweight": .25} if FEM else {"maxmuscle-averageweight": .42, "averagemuscle-averageweight": .58}
@@ -32,7 +30,6 @@ for n_, k_ in BUILD.items():
     target(MD + f"universal-{sex}-young-{n_}", k_); target(MD + f"proportions/{sex}-young-{n_}-idealproportions", k_)
     if FEM: target(f"breast/female-young-{n_}-mincup-averagefirmness", k_)
 
-for n_, k_ in EXPR: target(n_, k_)
 skel = json.load(open(MH / "default.mhskel")); W = json.load(open(MH / "default_weights.mhw"))["weights"]
 J = lambda n: V[skel["joints"][n]].mean(0)
 head = lambda b: J(skel["bones"][b]["head"]); tail = lambda b: J(skel["bones"][b]["tail"])
@@ -170,7 +167,6 @@ hidden[list(dele)] = True
 comp = sparse.csgraph.connected_components(sparse.coo_matrix((np.ones(len(Tq) * 2), (np.r_[Tq[:, 0], Tq[:, 1]], np.r_[Tq[:, 1], Tq[:, 2]])), (len(Q), len(Q))), False)[1]
 top = np.zeros(len(Q), bool)
 for c in np.unique(comp): top[comp == c] = Q[comp == c, 1].mean() > pos["hips"][1] + .02
-print("comps", [(int((comp == c).sum()), np.round(Q[comp == c].min(0), 2).tolist(), np.round(Q[comp == c].max(0), 2).tolist()) for c in np.unique(comp)])
 LC = lap(Tq, len(Q)); hipY, kneeY, ankY, neckY, headY = pos["thighL"][1], pos["shinL"][1], pos["footL"][1], pos["neck"][1], pos["head"][1]
 bi = BONES.index
 if FEM: # erkin bichim: beldan torayib turmaydi, etak songa tushadi
@@ -208,16 +204,36 @@ NQ = normals(Q, Tq); lg = (~top) * st(ankY + .03, ankY + .10, Q[:, 1]) * st(hipY
 Q = Q + NQ * (lg * (.010 if FEM else .004))[:, None]
 MQ = near(Q, M); 
 for _ in range(2): MQ = .5 * MQ + .5 * (LC @ MQ)
+if FEM: # hayo uchun: ko'ylakda ranglar gavda shaklini chizmaydi, tekis va keng yo'lak bo'lib tushadi, son rangi faqat shimda
+    y = Q[:, 1]; tr_ = top * (1 - st(.15, .55, SQ[:, [bi(b + s) for b in ("arm", "fore", "twist", "hand") for s in "LR"]].sum(1))); fz = st(-.25, .05, NQ[:, 2]); bz = st(.25, -.05, NQ[:, 2]); yb = pos["spine"][1] + .13
+    band = {0: fz * st(yb - .03, yb + .03, y), 9: fz * st(yb + .05, yb - .01, y), 7: bz * st(hipY + .15, hipY + .09, y), 5: 0 * y, 6: 0 * y}
+    for k_, v_ in band.items(): MQ[:, k_] = np.where(top, v_ * tr_, MQ[:, k_])
+y = Q[:, 1]; bz = st(.25, -.05, NQ[:, 2]) # shimda ham: dumba tekis yo'lak, son oldi to'g'ri chiziqdan boshlanadi
+MQ[:, 7] = np.where(top, MQ[:, 7], bz * st(hipY - .10, hipY - .06, y)); MQ[:, 6] = np.where(top, MQ[:, 6], np.maximum(MQ[:, 6], bz * st(hipY - .05, hipY - .09, y) * st(hipY - .16, hipY - .12, y)))
+MQ[:, 5] = np.where(top, MQ[:, 5], MQ[:, 5] * st(hipY - .02, hipY - .08, y))
 zq = (top * st(.42, .32, abs(Q[:, 0])) * st(pos['spine'][1] + .02, pos['chest'][1], Q[:, 1]))[:, None]; SQ = SQ * (1 - zq) + near(Q, S, 8) * zq
-add("cloth", Q, Tq, SQ, MQ, uvq, Uq, top.astype(float)); CLOTH = (Q, Tq, top)
+add("cloth", Q, Tq, SQ, MQ, uvq, Uq, top.astype(float)); CLOTH = (Q, Tq, top); CLOTHS = SQ
 
 # ---- krossovka ----
 Q, Tq, SQ, uvq, Uq, dele = proxy("shoes_shoes05"); hidden[list(dele)] = True
 add("shoes", Q, Tq, SQ, Z0(Q), uvq, Uq, st(.030, .022, Q[:, 1])); print("shoe", Q.min(0), Q.max(0))
 
-# ---- yuz qismlari ----
-for nm, f in [("eyes", "eyes_low-poly"), ("brows", "eyebrows_eyebrow0" + ("10" if FEM else "01")), ("lashes", "eyelashes_eyelashes01")] + ([] if FEM else [("hair", "hair_short04"), ("hair2", "hair_short02")]):
-    Q, Tq, SQ, uvq, Uq, _ = proxy(f); add(nm, Q, Tq, SQ, Z0(Q), uvq, Uq)
+# ---- bosh: yuzsiz, sirti silliq shaklga keltiriladi (ko'z, og'iz, burun izi qolmaydi)
+C_ = np.array([0, headY + .035, pos["head"][2] + .025]); NA, NB = 64, 40; TR = P[T]; TR = TR[TR[..., 1].min(1) > neckY - .01]; ph = np.linspace(0, np.pi, NB); az = np.arange(NA) / NA * 2 * np.pi
+def far2(d):
+    e1, e2 = TR[:, 1] - TR[:, 0], TR[:, 2] - TR[:, 0]; h_ = np.cross(d, e2); a_ = (e1 * h_).sum(1); f_ = 1 / np.where(abs(a_) < 1e-12, 1e-12, a_); s_ = C_ - TR[:, 0]; u_ = f_ * (s_ * h_).sum(1); q_ = np.cross(s_, e1); v_ = f_ * (q_ @ d); t_ = f_ * (e2 * q_).sum(1)
+    ok = (abs(a_) > .02 * np.linalg.norm(np.cross(e1, e2), axis=1)) & (u_ >= -1e-4) & (v_ >= -1e-4) & (u_ + v_ <= 1.0001) & (t_ > 0); return t_[ok].max() if ok.any() else np.nan
+D_ = np.stack([np.sin(ph)[:, None] * np.sin(az), np.cos(ph)[:, None] * np.ones(NA), np.sin(ph)[:, None] * np.cos(az)], -1); R = np.array([[far2(d) for d in row] for row in D_])
+R = np.where(np.isnan(R), np.nanmedian(R), R); lowp = ph > np.pi * .82; R[lowp] = np.minimum(R[lowp], R[~lowp][-1])
+ears = (abs(abs(D_[..., 0])) > .80); R[ears] = np.minimum(R[ears], np.percentile(R[(abs(D_[..., 0]) > .55) & (abs(D_[..., 0]) < .8) & (ph[:, None] < 1.9) & (ph[:, None] > 1)], 25))
+from scipy.ndimage import gaussian_filter1d
+R = gaussian_filter1d(gaussian_filter1d(R, 2.4, axis=0, mode="nearest"), 3.2, axis=1, mode="wrap"); 
+fr_ = st(.15, .75, D_[..., 2]) * st(.30, .45, ph / np.pi)[:, None] * st(.86, .74, ph / np.pi)[:, None]; R2_ = gaussian_filter1d(gaussian_filter1d(R, 7, axis=0, mode="nearest"), 7, axis=1, mode="wrap"); R = R + (np.maximum(R2_, R) - R) * fr_; R = gaussian_filter1d(gaussian_filter1d(R, 2, axis=0, mode="nearest"), 2, axis=1, mode="wrap"); R *= .975 if FEM else 1; R[0] = R[0].mean(); R[-1] = R[-1].mean()
+Q = (C_ + D_ * R[..., None]).reshape(-1, 3); ia = np.arange(NB)[:, None] * NA + np.arange(NA); a_, b_, c_, d_ = ia[:-1], np.roll(ia[:-1], -1, 1), ia[1:], np.roll(ia[1:], -1, 1)
+T_ = np.concatenate([np.stack([a_, c_, b_], -1).reshape(-1, 3), np.stack([b_, c_, d_], -1).reshape(-1, 3)]); SH = np.zeros((len(Q), len(BONES))); SH[:, BONES.index("head")] = 1
+HEAD = Q.copy(); HDT = T_
+if FEM: HG, FO = np.array([0, headY - .086, .094]), np.array([0, headY + .087, .121]); a0 = np.arctan2(FO[1] - HG[1], FO[2] - HG[2]); rl_ = Q - HG; bk = np.arctan2(rl_[:, 1], rl_[:, 2]) > a0 + .16; T_ = T_[~bk[T_].all(1)]
+add("faceless", Q, T_, SH, Z0(Q))
 
 # ---- ro'mol: yuz teshigidan boshlab boshni aylanib, yelka va ko'krakka tushadi ----
 if FEM:
@@ -242,13 +258,14 @@ if FEM:
     # 2) bo'yindan pastga: sirt bo'ylab sirg'alib tushadi
     cn_ = normals(CQ, CT); lcq = lap(CT, len(CQ)); cn_ = lcq @ cn_ + cn_; ct = CT[_t[CT].all(1)]; bc = np.array([[1, 0, 0], [.5, .5, 0], [0, .5, .5], [.5, 0, .5], [1/3, 1/3, 1/3], [.7, .15, .15], [.15, .7, .15], [.15, .15, .7]]); den = lambda X: np.einsum("bk,tkc->tbc", bc, X[ct]).reshape(-1, 3)
     nk = (P[:, 1] > neckY - .03) & (P[:, 1] < headY - .06); CB = np.concatenate([P[nk], den(CQ)]); cn2 = den(cn_); CN = np.concatenate([Ns[nk], cn2 / np.linalg.norm(cn2, axis=1, keepdims=True)]); kd = cKDTree(CB); p = rings[-1].copy(); g_ = np.array([0, -1., 0])
-    front = np.clip(-np.sin(th), 0, 1); back = np.clip(np.sin(th), 0, 1); length = .150 + .085 * front ** 1.5 + .05 * back
+    front = np.clip(-np.sin(th), 0, 1); back = np.clip(np.sin(th), 0, 1); length = .118 + .135 * front ** 1.6 + .085 * back ** 1.3
     for j in range(R2):
         p = p.copy()
         for _ in range(4):
             dd, ii = kd.query(p, 8); w = 1 / (dd + .004) ** 2; w /= w.sum(1, keepdims=True); nn = (CN[ii] * w[..., None]).sum(1); nn /= np.linalg.norm(nn, axis=1, keepdims=True); cp = (CB[ii] * w[..., None]).sum(1); h_ = ((p - cp) * nn).sum(1)
             v = np.where((h_ < .022)[:, None], g_ - (nn @ g_)[:, None] * nn, g_); v /= np.maximum(np.linalg.norm(v, axis=1, keepdims=True), .3); p = p + v * (length / R2 / 4)[:, None]
             dd, ii = kd.query(p, 8); w = 1 / (dd + .004) ** 2; w /= w.sum(1, keepdims=True); nn = (CN[ii] * w[..., None]).sum(1); nn /= np.linalg.norm(nn, axis=1, keepdims=True); cp = (CB[ii] * w[..., None]).sum(1); h_ = ((p - cp) * nn).sum(1); p = p + nn * np.maximum(.016 - h_, 0)[:, None]
+        for _ in range(3): p = (np.roll(p, 1, 0) + 2 * p + np.roll(p, -1, 0)) / 4
         rings.append(p)
     G = np.array(rings); NRG = len(G)
     for _ in range(26): D2 = (G[:-2] + G[2:]) / 2 - G[1:-1]; G[1:-1] += D2 * (.5 * st(0, 3, np.arange(1, NRG - 1)) * st(R1 + 2, R1 - 6, np.arange(1, NRG - 1)))[:, None, None]
@@ -257,7 +274,9 @@ if FEM:
     fix = np.zeros((NRG, 1, 1)); fix[0] = 1; 0 and print('sil', [np.round(abs(G[q, :, 0]).max(), 3) for q in range(0, NRG, 3)])
     for _ in range(14):
         H_ = G.copy(); H_[1:-1] = (G[:-2] + G[2:] + np.roll(G, 1, 1)[1:-1] + np.roll(G, -1, 1)[1:-1]) / 4; H_[-1] = (np.roll(G[-1], 1, 0) + np.roll(G[-1], -1, 0) + 2 * G[-1]) / 4; G = G * fix + (1 - fix) * (G * .5 + H_ * .5)
-    inn = G[0] + (HG * .5 + FO * .5 - G[0]) * [.10, .07, 0] + [0, 0, -.012]; G = np.concatenate([inn[None], G]); NRG += 1
+    hk = cKDTree(HEAD); _, hi_ = hk.query(G[0], 6); hp = HEAD[hi_].mean(1); hp = hp + (C_ - hp) / np.linalg.norm(C_ - hp, axis=1, keepdims=True) * .006
+    for _ in range(3): hp = (np.roll(hp, 1, 0) + 2 * hp + np.roll(hp, -1, 0)) / 4
+    G = np.concatenate([hp[None], (hp * .45 + G[0] * .55)[None], G]); NRG += 2
     ia = np.arange(NRG)[:, None] * K + np.arange(K); T_ = []
     for j in range(NRG - 1):
         a_, b_ = ia[j], np.roll(ia[j], -1); c_, d_ = ia[j + 1], np.roll(ia[j + 1], -1); T_ += [np.stack([a_, c_, b_], 1), np.stack([b_, c_, d_], 1)]
@@ -267,7 +286,9 @@ if FEM:
     jj = np.repeat(np.arange(NRG), K) / (NRG - 1); tt = np.tile(th, NRG); fr = np.clip(-np.sin(tt), 0, 1)
     Q = Q + NQ * ((.0035 + .003 * fr) * st(.30, .75, jj) * np.sin(tt * 11 + 5 * jj + 1.6 * np.sin(tt * 2 + 1)) + .002 * st(.1, .4, jj) * np.sin(jj * 34 + 2 * np.cos(tt)))[:, None]
     dd, ii = kd.query(Q, 4); h_ = ((Q - CB[ii].mean(1)) * CN[ii].mean(1)).sum(1); Q = Q + CN[ii].mean(1) * (np.maximum(.010 + .006 * st(.6, .95, jj) - h_, 0) * (jj > .56))[:, None]
-    add("scarf", Q, T_, near(Q, S, 8), Z0(Q))
+    kc = cKDTree(CQ[_t]); dd, ii = kc.query(Q, 6); w = 1 / (dd + .004) ** 2; w /= w.sum(1, keepdims=True); SC = (CLOTHS[_t][ii] * w[..., None]).sum(1); q_ = st(.55, .72, jj)[:, None] # etagi ko'ylak bilan birga harakatlanadi
+    SF = near(Q, S, 8) * (1 - q_) + SC * q_; hd_ = st(.40, .22, jj)[:, None]; SF = SF * (1 - hd_); SF[:, BONES.index("head")] += hd_[:, 0]
+    add("scarf", Q, T_, SF, Z0(Q))
     rel = VN - HG; ang = np.arctan2(rel[:, 1], rel[:, 2]); hidden |= (VN[:, 1] > neckY - .10) & (abs(VN[:, 0]) < .12) & ((ang > a0 + .11) | (VN[:, 1] < HG[1] - .004))
 
 # ---- tana ----
@@ -275,23 +296,7 @@ FT, UT = quads(FV), quads(FU); ok = (FT[:, 0] != FT[:, 1]) & (FT[:, 1] != FT[:, 
 hid = hidden[FT].all(1); up = VN[FT][..., 1].mean(1) > pos["hips"][1] + .02
 def skin(name, sel, PP): add(name, PP, remap[FT[sel]], S, M, UV, UT[sel]) if sel.any() else None
 keepv = lambda sel: sel
-skin("body", ~hid, P)
-# yuzsiz variant: bosh sirti silliq shaklga keltiriladi (ko'z, og'iz, burun izi qolmaydi)
-C_ = np.array([0, headY + .035, pos["head"][2] + .025]); NA, NB = 64, 40; TR = P[T]; TR = TR[TR[..., 1].min(1) > neckY - .01]; ph = np.linspace(0, np.pi, NB); az = np.arange(NA) / NA * 2 * np.pi
-def far2(d):
-    e1, e2 = TR[:, 1] - TR[:, 0], TR[:, 2] - TR[:, 0]; h_ = np.cross(d, e2); a_ = (e1 * h_).sum(1); f_ = 1 / np.where(abs(a_) < 1e-12, 1e-12, a_); s_ = C_ - TR[:, 0]; u_ = f_ * (s_ * h_).sum(1); q_ = np.cross(s_, e1); v_ = f_ * (q_ @ d); t_ = f_ * (e2 * q_).sum(1)
-    ok = (abs(a_) > .02 * np.linalg.norm(np.cross(e1, e2), axis=1)) & (u_ >= -1e-4) & (v_ >= -1e-4) & (u_ + v_ <= 1.0001) & (t_ > 0); return t_[ok].max() if ok.any() else np.nan
-D_ = np.stack([np.sin(ph)[:, None] * np.sin(az), np.cos(ph)[:, None] * np.ones(NA), np.sin(ph)[:, None] * np.cos(az)], -1); R = np.array([[far2(d) for d in row] for row in D_])
-R = np.where(np.isnan(R), np.nanmedian(R), R); lowp = ph > np.pi * .82; R[lowp] = np.minimum(R[lowp], R[~lowp][-1])
-ears = (abs(abs(D_[..., 0])) > .80); R[ears] = np.minimum(R[ears], np.percentile(R[(abs(D_[..., 0]) > .55) & (abs(D_[..., 0]) < .8) & (ph[:, None] < 1.9) & (ph[:, None] > 1)], 25))
-from scipy.ndimage import gaussian_filter1d
-R = gaussian_filter1d(gaussian_filter1d(R, 2.4, axis=0, mode="nearest"), 3.2, axis=1, mode="wrap"); R *= .975 if FEM else 1; R[0] = R[0].mean(); R[-1] = R[-1].mean()
-Q = (C_ + D_ * R[..., None]).reshape(-1, 3); ia = np.arange(NB)[:, None] * NA + np.arange(NA); a_, b_, c_, d_ = ia[:-1], np.roll(ia[:-1], -1, 1), ia[1:], np.roll(ia[1:], -1, 1)
-T_ = np.concatenate([np.stack([a_, c_, b_], -1).reshape(-1, 3), np.stack([b_, c_, d_], -1).reshape(-1, 3)]); SH = np.zeros((len(Q), len(BONES))); SH[:, BONES.index("head")] = 1
-if FEM: rl_ = Q - HG; bk = np.arctan2(rl_[:, 1], rl_[:, 2]) > a0 + .06; T_ = T_[~bk[T_].all(1)]
-add("faceless", Q, T_, SH, Z0(Q))
-headv = VN[:, 1] > (neckY + .0 if FEM else headY - .005); sel = ~hid & ~headv[FT].any(1); qn = (st(headY - .135, headY - .085, P[:, 1]) * st(.0, .05, P[:, 2] - C_[2] + .02))[:, None]; qn = np.maximum(qn, .75 * st(headY - .062, headY - .025, P[:, 1])[:, None]); PN = C_ * [1, 0, 1] + P * [0, 1, 0] + (P - C_) * [1, 0, 1] * (1 - .55 * qn); skin("neck", sel, PN)
-if not FEM: skin("torso", hid & up, P)
+headv = VN[:, 1] > (neckY + .0 if FEM else headY - .005); sel = ~hid & ~headv[FT].any(1); qn = (st(headY - .135, headY - .085, P[:, 1]) * st(.0, .05, P[:, 2] - C_[2] + .02))[:, None]; qn = np.maximum(qn, .75 * st(headY - .062, headY - .025, P[:, 1])[:, None]); PN = C_ * [1, 0, 1] + P * [0, 1, 0] + (P - C_) * [1, 0, 1] * (1 - .55 * qn); leg_ = sum(sw[:, BONES.index(b + s)] for b in ("thigh", "shin", "foot", "toes") for s in "LR") + sw[:, BONES.index("hips")]; sel &= ~((leg_ > .5) & (VN[:, 1] > ankY + .03))[FT].any(1); skin("neck", sel, PN) # kiyim ostidagi oyoq terisi kerak emas
 
 # ---- yozish ----
 b64 = lambda a: base64.b64encode(a.tobytes()).decode()
@@ -300,9 +305,7 @@ def img(f, size, q=82, fmt="JPEG", gray=False):
     if "_solid" in f: im.paste(im.crop((0, 0, im.width, int(im.height * .68))).filter(ImageFilter.GaussianBlur(im.width / 16)), (0, 0)) # ko'krakdagi belgi izini yo'qotadi
     im = im.convert("RGBA" if fmt == "PNG" else "L" if gray else "RGB").resize((size, size), Image.LANCZOS); o = io.BytesIO(); im.save(o, fmt, **({} if fmt == "PNG" else {"quality": q})); return f"data:image/{fmt.lower()};base64," + base64.b64encode(o.getvalue()).decode()
 suit = "outfit_" + ("male_casualsuit02" if FEM else "male_casualsuit04")
-tex = dict(skin=img(f"skin_young_{'caucasian_female2' if FEM else 'asian_male'}_bare.jpg" if FEM else "skin_young_asian_male.jpg", 1024), cloth=img(suit + "_solid.jpg", 512, 80, gray=True), clothN=img(suit + "_normal.jpg", 1024, 78),
-  shoes=img("outfit_shoes05.jpg", 256, 80, gray=True), eyes=img("eyes_brown.png", 256, fmt="PNG"), brows=img("eyebrows_eyebrow0" + ("10" if FEM else "01") + ".png", 256, fmt="PNG"), lashes=img("eyelashes_eyelashes01.png", 128, fmt="PNG"))
-if not FEM: tex |= dict(hair=img("hair_short04.png", 512, fmt="PNG"), hair2=img("hair_short02.png", 512, fmt="PNG"))
+tex = dict(cloth=img(suit + "_solid.jpg", 512, 80, gray=True), clothN=img(suit + "_normal.jpg", 1024, 78))
 O = []
 for q in parts:
     if not len(q["T"]): continue

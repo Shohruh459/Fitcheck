@@ -33,51 +33,48 @@ for (const s of ['L', 'R']) {
     t0, s0, hl0: new THREE.Vector3().crossVectors(Z, t0).normalize(), hs0: new THREE.Vector3().crossVectors(Z, s0).normalize(), T1: t0.length(), T2: s0.length() };
 }
 
+
+// Ranglar. Mankenlar ataylab yuzsiz: yuz, ko'z va soch model faylida ham yo'q.
+const LOOK = FEMALE
+  ? { skin: '#d3d4cf', top: '#7a6a8a', leg: '#474a5c', shoe: '#f1efeb', sole: '#7a6a8a', scarf: '#4a3f5c' }
+  : { skin: '#cfd6d2', top: '#4d6f8c', leg: '#3b4853', shoe: '#e9edeb', sole: '#4d6f8c' };
 export function buildBody() {
-  const g = new THREE.BufferGeometry(), n = body.count;
-  const q = new Uint16Array(bytes(body.pos).buffer), pos = new Float32Array(n * 3);
-  for (let i = 0; i < n * 3; i++) pos[i] = body.min[i % 3] + (q[i] / 65535) * (body.max[i % 3] - body.min[i % 3]);
-  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  g.setIndex(new THREE.BufferAttribute(new Uint16Array(bytes(body.index).buffer), 1));
-  g.setAttribute('skinIndex', new THREE.BufferAttribute(bytes(body.skinIndex), 4));
-  g.setAttribute('skinWeight', new THREE.BufferAttribute(bytes(body.skinWeight), 4, true));
-  const m = bytes(body.mus);
-  const ch = body.channels || 12, ib = new THREE.InterleavedBuffer(m, ch);
-  for (let k = 0; k < 3; k++) g.setAttribute('m' + k, new THREE.InterleavedBufferAttribute(ib, 4, k * 4, true));
-  g.setAttribute('m3', ch > 12 ? new THREE.InterleavedBufferAttribute(ib, 4, 12, true) : new THREE.BufferAttribute(new Uint8Array(n * 4), 4, true)); // ko'ylak, ro'mol
-  g.computeVertexNormals();
-
-  const uniforms = { uMus: { value: Array.from({ length: 10 }, () => new THREE.Vector4(0, 0, 0, 0)) },
-    uCloth: { value: new THREE.Color(FEMALE ? '#2b3f47' : '#1d2f2a') }, uShoe: { value: new THREE.Color(FEMALE ? '#dfe7e4' : '#0f1917') }, uTop: { value: new THREE.Color('#5f8c94') }, uScarf: { value: new THREE.Color('#2f5560') } };
-  const mat = new THREE.MeshStandardMaterial({ color: '#a9b3ad', roughness: 0.72, metalness: 0.02 });
-  mat.onBeforeCompile = (sh) => {
-    Object.assign(sh.uniforms, uniforms);
-    sh.vertexShader = sh.vertexShader
-      .replace('#include <common>', '#include <common>\nattribute vec4 m0;attribute vec4 m1;attribute vec4 m2;attribute vec4 m3;varying vec4 vM0;varying vec4 vM1;varying vec4 vM2;varying vec4 vM3;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvM0=m0;vM1=m1;vM2=m2;vM3=m3;');
-    const lines = Array.from({ length: 10 }, (_, i) => {
-      const c = `vM${Math.floor(i / 4)}.${'xyzw'[i % 4]}`;
-      return `{float w=smoothstep(.35,.62,${c})*uMus[${i}].w;base=mix(base,uMus[${i}].rgb,w);gl+=uMus[${i}].rgb*w*.10;}`;
-    }).join('\n');
-    sh.fragmentShader = sh.fragmentShader
-      .replace('#include <common>', '#include <common>\nuniform vec4 uMus[10];uniform vec3 uCloth;uniform vec3 uShoe;uniform vec3 uTop;uniform vec3 uScarf;varying vec4 vM0;varying vec4 vM1;varying vec4 vM2;varying vec4 vM3;')
-      .replace('#include <color_fragment>', `#include <color_fragment>
-        vec3 base=diffuseColor.rgb;vec3 gl=vec3(0.);
-        base=mix(base,uCloth,smoothstep(.45,.55,vM2.z));base=mix(base,uShoe,smoothstep(.45,.55,vM2.w));
-        base=mix(base,uTop,smoothstep(.45,.55,vM3.x));base=mix(base,uScarf,smoothstep(.45,.55,vM3.y));
-        ${lines}
-        diffuseColor.rgb=base;`)
-      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance+=gl;');
-  };
-
-  const bones = {}, list = [];
-  body.bones.forEach((b) => { const o = new THREE.Bone(); o.name = b.name; o.position.copy(rest[b.name]); bones[b.name] = o; list.push(o); });
-  const mesh = new THREE.SkinnedMesh(g, mat);
-  const root = new THREE.Group(); list.forEach((b) => root.add(b)); // hamma suyak dunyo koordinatasida (ota-bolasiz)
-  root.add(mesh); root.updateMatrixWorld(true);
-  mesh.bind(new THREE.Skeleton(list), new THREE.Matrix4());
-  mesh.frustumCulled = false; mesh.castShadow = true;
-  return { root, mesh, bones, uniforms };
+  const look = LOOK;
+  const tex = (k, srgb) => { if (!body.tex[k]) return null; const x = new THREE.Texture(), im = new Image(); im.onload = () => { x.needsUpdate = true; }; im.src = body.tex[k]; x.image = im; if (srgb) x.colorSpace = THREE.SRGBColorSpace; x.wrapS = x.wrapT = THREE.RepeatWrapping; x.anisotropy = 4; return x; };
+  const uniforms = { uMus: { value: Array.from({ length: 10 }, () => new THREE.Vector4(0, 0, 0, 0)) } };
+  const bones = {}, list = [], root = new THREE.Group();
+  body.bones.forEach((b) => { const o = new THREE.Bone(); o.name = b.name; o.position.copy(rest[b.name]); bones[b.name] = o; list.push(o); root.add(o); });
+  root.updateMatrixWorld(true); const skel = new THREE.Skeleton(list);
+  for (const q of body.parts) {
+    const g = new THREE.BufferGeometry(), n = q.count, P = new Uint16Array(bytes(q.pos).buffer), U = new Uint16Array(bytes(q.uv).buffer), pos = new Float32Array(n * 3), uv = new Float32Array(n * 2);
+    for (let i = 0; i < n * 3; i++) pos[i] = q.min[i % 3] + (P[i] / 65535) * (q.max[i % 3] - q.min[i % 3]);
+    for (let i = 0; i < n * 2; i++) uv[i] = q.uvMin[i % 2] + (U[i] / 65535) * (q.uvMax[i % 2] - q.uvMin[i % 2]);
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+    g.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(bytes(q.nrm).buffer), 4, true));
+    const ix = new Uint16Array(bytes(q.index).buffer); const m = bytes(q.mus);
+    g.setIndex(new THREE.BufferAttribute(ix, 1));
+    g.setAttribute('skinIndex', new THREE.BufferAttribute(bytes(q.skinIndex), 4)); g.setAttribute('skinWeight', new THREE.BufferAttribute(bytes(q.skinWeight), 4, true));
+    const ib = new THREE.InterleavedBuffer(m, 12); for (let k = 0; k < 3; k++) g.setAttribute('m' + k, new THREE.InterleavedBufferAttribute(ib, 4, k * 4, true));
+    const sk = q.name === 'faceless' || q.name === 'neck', o = { roughness: 0.62, metalness: 0 }; let A = '#ffffff', C = '#ffffff';
+    if (sk) { o.color = look.skin; o.roughness = 0.7; }
+    else if (q.name === 'cloth') { o.map = tex('cloth', true); o.normalMap = tex('clothN'); o.normalScale = new THREE.Vector2(0.9, 0.9); o.roughness = 0.86; A = look.leg; C = look.top; }
+    else if (q.name === 'shoes') { o.roughness = 0.7; A = look.shoe; C = look.sole; }
+    else { o.color = look.scarf; o.roughness = 0.88; o.side = THREE.DoubleSide; }
+    const mat = new THREE.MeshStandardMaterial(o), uA = { value: new THREE.Color(A) }, uC = { value: new THREE.Color(C) };
+    if (sk || q.name === 'cloth' || q.name === 'shoes') {
+      mat.customProgramCacheKey = () => 'fit' + (sk ? 1 : 0);
+      mat.onBeforeCompile = (sh) => {
+        Object.assign(sh.uniforms, uniforms, { uA, uC });
+        sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 m0;attribute vec4 m1;attribute vec4 m2;varying vec4 vM0;varying vec4 vM1;varying vec4 vM2;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvM0=m0;vM1=m1;vM2=m2;');
+        const lines = Array.from({ length: 10 }, (_, i) => `{float w=smoothstep(.30,.66,vM${Math.floor(i / 4)}.${'xyzw'[i % 4]})*uMus[${i}].w*.88;base=mix(base,uMus[${i}].rgb,w);gl+=uMus[${i}].rgb*w*.07;}`).join('\n');
+        sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec4 uMus[10];uniform vec3 uA;uniform vec3 uC;varying vec4 vM0;varying vec4 vM1;varying vec4 vM2;')
+          .replace('#include <map_fragment>', `#include <map_fragment>\nvec3 base=diffuseColor.rgb;vec3 gl=vec3(0.);${sk ? '' : 'base*=mix(uA,uC,smoothstep(.4,.6,vM2.z))*1.25;'}\n${lines}\ndiffuseColor.rgb=base;`)
+          .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance+=gl;');
+      };
+    }
+    const mesh = new THREE.SkinnedMesh(g, mat); root.add(mesh); mesh.bind(skel, new THREE.Matrix4()); mesh.frustumCulled = false; mesh.castShadow = true; mesh.receiveShadow = q.name !== 'faceless' && q.name !== 'shoes';
+  }
+  return { root, bones, uniforms };
 }
 
 const mir = (v, s) => (s === 'L' ? V(v) : new THREE.Vector3(-v[0], v[1], v[2]));

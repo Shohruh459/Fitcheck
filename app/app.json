@@ -3,14 +3,14 @@
     "name": "FitCheck",
     "slug": "fitcheck",
     "scheme": "fitcheck",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "backgroundColor": "#EDF1EF",
     "android": {
       "package": "uz.fitcheck.app",
-      "versionCode": 2,
+      "versionCode": 3,
       "allowBackup": false,
       "permissions": [],
       "blockedPermissions": [
